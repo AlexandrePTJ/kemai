@@ -12,10 +12,18 @@
 // Qt headers
 #include <QFile>
 #include <QJsonDocument>
+#include <QJsonValue>
 #include <QSaveFile>
 
 // Project headers
 #include <misc/customFmt.h>
+
+template<>
+struct magic_enum::customize::enum_range<QJsonValue::Type>
+{
+    static constexpr int min = QJsonValue::Null;
+    static constexpr int max = QJsonValue::Undefined;
+};
 
 namespace
 {
