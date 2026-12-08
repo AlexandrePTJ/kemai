@@ -21,6 +21,7 @@ qt_add_executable(${PROJECT_NAME}
     misc/tst_fuzzyMatch.cpp
     misc/tst_logFiles.cpp
     misc/tst_historyPeriods.cpp
+    misc/tst_jsonHelpers.cpp
     misc/tst_windowPlacement.cpp
     model/tst_logEntryModel.cpp
     model/tst_customFieldsModel.cpp
