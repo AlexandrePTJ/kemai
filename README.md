@@ -67,12 +67,12 @@ Windows packages are signed for free: code signing by [SignPath.io](https://abou
 
 ## Build from source
 
-You need CMake 3.30+, Ninja, a C++20 compiler (GCC or Clang, Visual Studio 2022, Xcode command line tools) and Qt 6.11+ ([online installer](https://www.qt.io/download-qt-installer-oss) or [aqtinstall](https://github.com/miurahr/aqtinstall)). On Linux, also libsecret's development files (`libsecret-1-dev`, `libsecret-devel`, `libsecret`), and optionally `libxcb-screensaver0-dev` for idle time on other X11 desktops. The other dependencies are downloaded by CMake.
+You need CMake 3.30+, Ninja, a C++20 compiler (GCC or Clang, Visual Studio 2022, Xcode command line tools) and Qt 6.10+ ([online installer](https://www.qt.io/download-qt-installer-oss) or [aqtinstall](https://github.com/miurahr/aqtinstall)). On Linux, also libsecret's development files (`libsecret-1-dev`, `libsecret-devel`, `libsecret`), and optionally `libxcb-screensaver0-dev` for idle time on other X11 desktops. The other dependencies are downloaded by CMake.
 
 ```shell
 git clone https://github.com/AlexandrePTJ/kemai.git
 cd kemai
-cmake --preset release -DCMAKE_PREFIX_PATH=<Qt dir>/6.11.3/<gcc_64|msvc2022_64|macos>
+cmake --preset release -DCMAKE_PREFIX_PATH=<Qt path>
 cmake --build --preset release
 cmake --install build/release --prefix <target dir>   # optional: self-contained copy, Qt included
 ```
