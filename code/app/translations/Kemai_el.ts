@@ -527,15 +527,15 @@
     <name>Durations</name>
     <message>
         <source>%1h %2m</source>
-        <translation>%1 ώ %2 λ</translation>
+        <translation>%1&#xa0;ώ %2&#xa0;λ</translation>
     </message>
     <message>
         <source>%1m</source>
-        <translation>%1 λ</translation>
+        <translation>%1&#xa0;λ</translation>
     </message>
     <message>
         <source>%1h</source>
-        <translation>%1 ώ</translation>
+        <translation>%1&#xa0;ώ</translation>
     </message>
 </context>
 <context>

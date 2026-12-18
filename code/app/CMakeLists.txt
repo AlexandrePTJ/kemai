@@ -134,7 +134,7 @@ qt_add_qml_module(${PROJECT_NAME}
 qt_add_translations(${PROJECT_NAME}
         TS_FILES translations/Kemai_cs.ts translations/Kemai_de.ts translations/Kemai_el.ts translations/Kemai_fr.ts
                 translations/Kemai_hr.ts translations/Kemai_hu.ts translations/Kemai_it.ts translations/Kemai_nb.ts
-                translations/Kemai_nl.ts
+                translations/Kemai_nl.ts translations/Kemai_tr.ts
         PLURALS_TS_FILE translations/Kemai_en.ts
         RESOURCE_PREFIX /i18n
         MERGE_QT_TRANSLATIONS
