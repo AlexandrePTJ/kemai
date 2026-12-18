@@ -53,7 +53,7 @@ Item {
             y: 0
             height: 12
             verticalAlignment: Text.AlignVCenter
-            text: stat.label.toUpperCase()
+            text: FormatHelpers.upper(stat.label)
             color: Theme.colorTextLabel
             font.pixelSize: Theme.fontSizeTiny
             font.weight: Font.DemiBold

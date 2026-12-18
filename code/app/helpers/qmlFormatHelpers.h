@@ -24,5 +24,9 @@ namespace kemai
         // "Yesterday 16:00 – 18:10": see FormatHelpers::formatTimeRange. The words come from QML (qsTr), so that the
         // binding follows a change of language; `today` is any time of the current day
         Q_INVOKABLE static QString timeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDateTime &today, const QString &todayWord, const QString &yesterdayWord, const QString &nowWord, const QString &dateFormat);
+
+        // Capitals of the interface language, instead of toUpperCase() and Font.AllUppercase which ignore it.
+        // Give it a text from qsTr, so that the binding follows a change of language
+        Q_INVOKABLE static QString upper(const QString &text);
     };
 } // namespace kemai

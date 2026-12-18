@@ -57,3 +57,12 @@ TEST_CASE("FormatHelpers::formatTimeRange - an end on another day is named expli
 
     REQUIRE(FormatHelpers::formatTimeRange(local(yesterday, 23, 0), local(gToday, 1, 30), gToday, gWords) == QStringLiteral("Yesterday 23:00 – Today 01:30"));
 }
+
+TEST_CASE("Capitals follow the language", "[FormatHelpers]")
+{
+    REQUIRE(FormatHelpers::upper("This period", QLocale("en")) == "THIS PERIOD");
+    REQUIRE(FormatHelpers::upper("Geçmiş ılık", QLocale("tr")) == QStringLiteral("GEÇMİŞ ILIK"));
+    REQUIRE(FormatHelpers::upper("Σήμερα", QLocale("el")) == QStringLiteral("ΣΗΜΕΡΑ"));
+    REQUIRE(FormatHelpers::upper("Διάρκεια", QLocale("el")) == QStringLiteral("ΔΙΑΡΚΕΙΑ"));
+    REQUIRE(FormatHelpers::upper("Día", QLocale("es")) == QStringLiteral("DÍA"));
+}

@@ -25,7 +25,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: root.label.toUpperCase()
+            text: FormatHelpers.upper(root.label)
             color: Theme.colorTextLabel
             font.pixelSize: Theme.fontSizeXSmall
             font.weight: Font.DemiBold

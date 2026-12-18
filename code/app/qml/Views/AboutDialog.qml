@@ -71,7 +71,6 @@ Popup {
         font.pixelSize: Theme.fontSizeXSmall
         font.weight: Font.DemiBold
         font.letterSpacing: 1.3
-        font.capitalization: Font.AllUppercase
     }
 
     component Box: Rectangle {
@@ -343,7 +342,7 @@ Popup {
                     spacing: 8
 
                     SectionLabel {
-                        text: qsTr("Version")
+                        text: FormatHelpers.upper(qsTr("Version"))
                     }
 
                     Box {
@@ -387,11 +386,10 @@ Popup {
                                     Text {
                                         id: channelText
                                         anchors.centerIn: parent
-                                        text: build.channel === "dev" ? qsTr("development build") : build.channel
+                                        text: FormatHelpers.upper(build.channel === "dev" ? qsTr("development build") : build.channel)
                                         color: build.channel === "dev" ? Theme.colorWarning : Theme.colorAccentGreen
                                         font.pixelSize: Theme.fontSizeTiny
                                         font.weight: Font.DemiBold
-                                        font.capitalization: Font.AllUppercase
                                     }
                                 }
 
@@ -430,7 +428,7 @@ Popup {
                     spacing: 8
 
                     SectionLabel {
-                        text: qsTr("Help")
+                        text: FormatHelpers.upper(qsTr("Help"))
                     }
 
                     Box {

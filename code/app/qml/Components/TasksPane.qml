@@ -166,13 +166,13 @@ Item {
                 spacing: 6
 
                 Text {
-                    text: ({
+                    text: FormatHelpers.upper(({
                             progress: qsTr("In progress"),
                             overdue: qsTr("Overdue"),
                             upcoming: qsTr("Upcoming"),
                             none: qsTr("No due date"),
                             matches: qsTr("Matches")
-                        })[groupHeader.section].toUpperCase()
+                        })[groupHeader.section])
                     color: groupHeader.section === "overdue" ? Theme.colorAccentRed : Theme.colorTextLabel
                     font.pixelSize: Theme.fontSizeTiny
                     font.weight: Font.DemiBold

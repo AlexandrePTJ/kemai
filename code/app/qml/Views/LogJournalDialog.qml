@@ -35,25 +35,29 @@ Popup {
 
     readonly property var _levels: [
         {
-            badge: "DBG", // notr
+            badge: "DBG" // notr
+            ,
             color: Theme.colorTextDim,
             background: "transparent",
             border: Theme.colorBorderSubtle
         },
         {
-            badge: "INF", // notr
+            badge: "INF" // notr
+            ,
             color: Theme.colorInfo,
             background: Theme.colorInfoSoft,
             border: Theme.colorInfoLine
         },
         {
-            badge: "WRN", // notr
+            badge: "WRN" // notr
+            ,
             color: Theme.colorWarning,
             background: Theme.colorWarningSoft,
             border: Theme.colorWarningLine
         },
         {
-            badge: "ERR", // notr
+            badge: "ERR" // notr
+            ,
             color: Theme.colorAccentRed,
             background: Theme.colorAccentRedSoft,
             border: Theme.colorAccentRedLine
@@ -294,14 +298,12 @@ Popup {
             }
 
             Text {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
                 textFormat: Text.StyledText
                 text: root._colored(qsTr("<b>%Ln</b> errors", "", root.journal.errorCount), Theme.colorAccentRed) + " · " + root._colored(qsTr("<b>%Ln</b> warnings", "", root.journal.warningCount), Theme.colorWarning)
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
-            }
-
-            Item {
-                Layout.fillWidth: true
             }
 
             SmallToggle {

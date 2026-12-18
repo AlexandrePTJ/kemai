@@ -67,7 +67,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: root.label.toUpperCase()
+                text: FormatHelpers.upper(root.label)
                 color: root.highlighted ? Theme.colorWarning : Theme.colorTextLabel
                 font.pixelSize: Theme.fontSizeXSmall
                 font.weight: Font.DemiBold

@@ -21,4 +21,9 @@ namespace kemai
     {
         return FormatHelpers::formatTimeRange(beginAt, endAt, today.toLocalTime().date(), {.today = todayWord, .yesterday = yesterdayWord, .now = nowWord, .dateFormat = dateFormat});
     }
+
+    QString QmlFormatHelpers::upper(const QString &text)
+    {
+        return FormatHelpers::upper(text);
+    }
 } // namespace kemai

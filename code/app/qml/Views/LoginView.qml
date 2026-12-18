@@ -454,10 +454,11 @@ Page {
                 id: autoLoginCheckBox
                 text: qsTr("Auto-login")
             }
-        }
 
-        Item {
-            Layout.fillHeight: true
+            // Pushes the button down; in here, it costs no second spacing when the window is full
+            Item {
+                Layout.fillHeight: true
+            }
         }
 
         // -- Save profile

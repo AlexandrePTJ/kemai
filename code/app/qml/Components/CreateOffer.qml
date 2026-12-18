@@ -156,7 +156,7 @@ ColumnLayout {
                     Text {
                         id: badgeText
                         anchors.centerIn: parent
-                        text: offer.modelData.badge.toUpperCase()
+                        text: FormatHelpers.upper(offer.modelData.badge)
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeTiny
                         font.weight: Font.DemiBold
