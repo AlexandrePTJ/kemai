@@ -203,7 +203,7 @@ Page {
 
                     y: moreButton.height + 6
                     x: moreButton.width - loginMenu.width
-                    width: 230
+                    width: Math.max(230, Math.ceil(loginMenu.implicitContentWidth) + loginMenu.leftPadding + loginMenu.rightPadding)
                     padding: 4
                     focus: true
                     // Pressing the button itself toggles the menu
