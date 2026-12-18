@@ -67,12 +67,11 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: qsTr("Required by Kimai")
+            text: FormatHelpers.upper(qsTr("Required by Kimai"))
             color: Theme.colorTextLabel
             font.pixelSize: Theme.fontSizeXSmall
             font.weight: Font.DemiBold
             font.letterSpacing: 1.3
-            font.capitalization: Font.AllUppercase
         }
 
         Item {

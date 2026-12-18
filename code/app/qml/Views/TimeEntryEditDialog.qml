@@ -543,12 +543,11 @@ Popup {
         spacing: 8
 
         Text {
-            text: fieldLabel.text
+            text: FormatHelpers.upper(fieldLabel.text)
             color: Theme.colorTextLabel
             font.pixelSize: Theme.fontSizeXSmall
             font.weight: Font.DemiBold
             font.letterSpacing: 1.3
-            font.capitalization: Font.AllUppercase
         }
 
         RowLayout {

@@ -203,7 +203,7 @@ Page {
 
                     y: moreButton.height + 6
                     x: moreButton.width - loginMenu.width
-                    width: 230
+                    width: Math.max(230, Math.ceil(loginMenu.implicitContentWidth) + loginMenu.leftPadding + loginMenu.rightPadding)
                     padding: 4
                     focus: true
                     // Pressing the button itself toggles the menu
@@ -454,10 +454,11 @@ Page {
                 id: autoLoginCheckBox
                 text: qsTr("Auto-login")
             }
-        }
 
-        Item {
-            Layout.fillHeight: true
+            // Pushes the button down; in here, it costs no second spacing when the window is full
+            Item {
+                Layout.fillHeight: true
+            }
         }
 
         // -- Save profile

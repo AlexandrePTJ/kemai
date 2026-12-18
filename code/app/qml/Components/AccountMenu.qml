@@ -133,7 +133,8 @@ AbstractButton {
 
         y: root.height + 6
         x: root.width - menu.width
-        width: 270
+        // Wide enough for the translated entries; a very long account name is elided
+        width: Math.min(340, Math.max(270, Math.ceil(menu.implicitContentWidth) + menu.leftPadding + menu.rightPadding))
         padding: 4
         focus: true
         // Pressing the chip itself toggles the menu

@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 #include "formatHelpers.h"
 
-// Qt headers
-#include <QLocale>
-
 namespace
 {
     // explicitToday: name today instead of omitting it
@@ -61,5 +58,20 @@ namespace kemai
         const auto endTime = end.toString(timeFormat);
         const auto endText = end.date() == begin.date() ? endTime : withDay(formatDay(end.date(), today, words, true), endTime);
         return QStringLiteral("%1 \u2013 %2").arg(beginText, endText);
+    }
+
+    QString FormatHelpers::upper(const QString &text, const QLocale &locale)
+    {
+        auto source = text;
+        if (locale.language() == QLocale::Turkish)
+        {
+            source.replace(QChar(u'i'), QChar(u'\u0130'));
+        }
+        auto result = locale.toUpper(source);
+        if (locale.language() == QLocale::Greek)
+        {
+            result = result.normalized(QString::NormalizationForm_D).remove(QChar(u'\u0301')).normalized(QString::NormalizationForm_C);
+        }
+        return result;
     }
 } // namespace kemai

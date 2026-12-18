@@ -5,6 +5,7 @@
 // Qt headers
 #include <QDate>
 #include <QDateTime>
+#include <QLocale>
 #include <QString>
 
 namespace kemai
@@ -29,5 +30,9 @@ namespace kemai
         // "now"; an end on another day than the begin gets its own day ("… – Today 01:30").
         // The caller words it: the core holds no user-facing text.
         static QString formatTimeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDate &today, const TimeRangeWords &words);
+
+        // Text in the capitals of the locale's language: Turkish "i" gives "İ", Greek capitals lose their accent.
+        // QLocale::toUpper alone depends on the platform for both.
+        static QString upper(const QString &text, const QLocale &locale = QLocale());
     };
 } // namespace kemai

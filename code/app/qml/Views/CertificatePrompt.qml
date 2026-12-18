@@ -358,7 +358,9 @@ Popup {
     }
 
     component DetailLabel: Text {
-        Layout.preferredWidth: 100
+        id: detailLabel
+
+        Layout.preferredWidth: Math.max(100, Math.ceil(detailLabel.implicitWidth))
         color: Theme.colorTextSecondary
         font.pixelSize: Theme.fontSizeSmall
     }

@@ -260,7 +260,7 @@ Item {
                         anchors.leftMargin: 16
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 6
-                        text: (sectionHeader.section === "before" ? qsTr("Running · started before this period") : qsTr("In this period")).toUpperCase()
+                        text: FormatHelpers.upper(sectionHeader.section === "before" ? qsTr("Running · started before this period") : qsTr("In this period"))
                         color: Theme.colorTextLabel
                         font.pixelSize: Theme.fontSizeTiny
                         font.weight: Font.DemiBold

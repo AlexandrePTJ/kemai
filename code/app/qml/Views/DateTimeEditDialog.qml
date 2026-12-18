@@ -305,14 +305,14 @@ Popup {
                 text: qsTr("Cancel")
                 textSize: Theme.fontSizeSmall
                 Layout.preferredHeight: 32
-                Layout.preferredWidth: 80
+                Layout.preferredWidth: Math.max(80, Math.ceil(implicitWidth))
                 onClicked: root.close()
             }
 
             PrimaryEditButton {
                 text: qsTr("Confirm")
                 Layout.preferredHeight: 32
-                Layout.preferredWidth: 80
+                Layout.preferredWidth: Math.max(80, Math.ceil(implicitWidth) + 20)
                 onClicked: {
                     root.confirmed(root.selectedDateTime)
                     root.close()
