@@ -9,7 +9,7 @@ Alpha releases are marked by ` [alpha]` after their date (`## [26.10.1] - 2026-1
 
 ### Added
 - The interface follows the system language when Kemai has a translation for it; another language can be chosen in the settings and applies at once
-- French, German, Dutch and Italian translations
+- Czech, Dutch, French, German and Italian translations
 
 ## [26.11.1] - 2026-11-16
 
