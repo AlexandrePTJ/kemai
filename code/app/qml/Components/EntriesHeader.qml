@@ -41,7 +41,8 @@ Item {
         property string label
         property string value
 
-        implicitWidth: 64
+        // Grows with longer words ("AUJOURD'HUI")
+        implicitWidth: Math.max(64, Math.ceil(Math.max(statLabel.implicitWidth, statValue.implicitWidth)) + 8)
         implicitHeight: 30
 
         Text {
@@ -60,6 +61,7 @@ Item {
         }
 
         Text {
+            id: statValue
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: statLabel.bottom
             height: 18

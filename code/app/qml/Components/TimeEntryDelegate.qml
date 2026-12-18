@@ -193,18 +193,19 @@ Rectangle {
                 text: qsTr("Edit")
                 iconName: "pencil"
                 implicitHeight: 40
-                implicitWidth: 50
+                implicitWidth: Math.max(50, implicitContentWidth + 12)
                 // Same visual height as the neighbouring StartStopButton (Material insets)
                 topInset: 6
                 bottomInset: 6
                 onClicked: root.editRequested()
             }
 
-            // Play button (non-running entries only)
+            // Play button (non-running entries only; its place is kept, so that the columns stay aligned)
             StartStopButton {
-                visible: !root.isRunning
+                opacity: root.isRunning ? 0 : 1
+                enabled: !root.isRunning
                 implicitHeight: 40
-                implicitWidth: 50
+                implicitWidth: Math.max(50, implicitContentWidth + 12)
                 textSize: Theme.fontSizeXSmall
                 onClicked: root.startRequested(root.activityId, root.projectId)
             }

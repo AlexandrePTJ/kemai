@@ -634,7 +634,12 @@ Popup {
 
                     Text {
                         Layout.fillWidth: true
-                        text: chip.which + " · " + (chip.mode === "now" ? qsTr("while running") : root._dateLabel(chip.value))
+                        // Two lengths separated by U+009C: Text shows "Start · Today" when the date does not fit
+                        text: {
+                            const label = chip.which + " · " + (chip.mode === "now" ? qsTr("while running") : root._dateLabel(chip.value))
+                            const word = chip.mode === "now" ? "" : root._dayWord(chip.value)
+                            return word !== "" ? label + "\u009C" + chip.which + " · " + word : label
+                        }
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         elide: Text.ElideRight
@@ -950,7 +955,7 @@ Popup {
 
                                 TimeChip {
                                     id: startChip
-                                    which: qsTr("Start")
+                                    which: qsTr("Start", "start time")
                                     value: root._begin
                                     mode: root._punch ? "locked" : "normal"
                                     onPickRequested: {
@@ -970,7 +975,7 @@ Popup {
 
                                 TimeChip {
                                     id: endChip
-                                    which: qsTr("End")
+                                    which: qsTr("End", "end time")
                                     value: root._end
                                     mode: root.running ? "now" : (root._punch ? "locked" : (root._rangeValid ? "normal" : "error"))
                                     onPickRequested: {
