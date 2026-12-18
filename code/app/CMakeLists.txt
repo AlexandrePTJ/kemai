@@ -132,7 +132,7 @@ qt_add_qml_module(${PROJECT_NAME}
 # loaded. A language is offered in the settings once its file is listed here: add it when it is about 80 % translated. Qt's
 # own texts (context menus of text fields) are merged in. After changing a text: cmake --build --preset <preset> --target update_translations
 qt_add_translations(${PROJECT_NAME}
-        TS_FILES translations/Kemai_de.ts translations/Kemai_fr.ts
+        TS_FILES translations/Kemai_de.ts translations/Kemai_fr.ts translations/Kemai_nl.ts
         PLURALS_TS_FILE translations/Kemai_en.ts
         RESOURCE_PREFIX /i18n
         MERGE_QT_TRANSLATIONS
