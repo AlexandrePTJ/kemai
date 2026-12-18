@@ -8,7 +8,7 @@ using namespace kemai;
 
 namespace
 {
-    const QStringList gAvailable{"en", "de", "fr", "nb_NO"};
+    const QStringList gAvailable{"en", "de", "fr", "nb_NO", "nl"};
 } // namespace
 
 TEST_CASE("UiLanguage::resolve - a chosen language wins over the system's", "[language][unit]")
@@ -21,6 +21,8 @@ TEST_CASE("UiLanguage::resolve - system default follows the system", "[language]
 {
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"fr-FR", "fr"}) == "fr");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"fr-CA"}) == "fr");
+    REQUIRE(UiLanguage::resolve("system", gAvailable, {"de-AT"}) == "de");
+    REQUIRE(UiLanguage::resolve("system", gAvailable, {"nl-BE"}) == "nl");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb-NO"}) == "nb_NO");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb"}) == "nb_NO");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"en-US", "fr"}) == "en");
@@ -38,6 +40,8 @@ TEST_CASE("UiLanguage::resolve - without a translation, the next system language
 TEST_CASE("UiLanguage::locale - names in the language, territory kept when it exists", "[language][unit]")
 {
     REQUIRE(UiLanguage::locale("fr", QLocale::Belgium) == QLocale(QLocale::French, QLocale::Belgium));
+    REQUIRE(UiLanguage::locale("de", QLocale::Austria).standaloneMonthName(1) == QString::fromUtf8("Jänner"));
+    REQUIRE(UiLanguage::locale("de", QLocale::Germany).standaloneMonthName(1) == "Januar");
     // No such pair in CLDR: still the language
     REQUIRE(UiLanguage::locale("fr", QLocale::Japan).language() == QLocale::French);
     REQUIRE(UiLanguage::locale("en", QLocale::France).standaloneMonthName(12) == "December");
