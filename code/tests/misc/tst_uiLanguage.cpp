@@ -8,7 +8,7 @@ using namespace kemai;
 
 namespace
 {
-    const QStringList gAvailable{"en", "de", "fr", "nb_NO", "nl"};
+    const QStringList gAvailable{"en", "de", "fr", "nb", "nl"};
 } // namespace
 
 TEST_CASE("UiLanguage::resolve - a chosen language wins over the system's", "[language][unit]")
@@ -23,8 +23,8 @@ TEST_CASE("UiLanguage::resolve - system default follows the system", "[language]
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"fr-CA"}) == "fr");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"de-AT"}) == "de");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"nl-BE"}) == "nl");
-    REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb-NO"}) == "nb_NO");
-    REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb"}) == "nb_NO");
+    REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb-NO"}) == "nb");
+    REQUIRE(UiLanguage::resolve("system", gAvailable, {"nb"}) == "nb");
     REQUIRE(UiLanguage::resolve("system", gAvailable, {"en-US", "fr"}) == "en");
 }
 

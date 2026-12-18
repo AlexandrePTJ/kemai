@@ -133,7 +133,7 @@ qt_add_qml_module(${PROJECT_NAME}
 # own texts (context menus of text fields) are merged in. After changing a text: cmake --build --preset <preset> --target update_translations
 qt_add_translations(${PROJECT_NAME}
         TS_FILES translations/Kemai_cs.ts translations/Kemai_de.ts translations/Kemai_fr.ts translations/Kemai_hr.ts
-                translations/Kemai_hu.ts translations/Kemai_it.ts translations/Kemai_nl.ts
+                translations/Kemai_hu.ts translations/Kemai_it.ts translations/Kemai_nb.ts translations/Kemai_nl.ts
         PLURALS_TS_FILE translations/Kemai_en.ts
         RESOURCE_PREFIX /i18n
         MERGE_QT_TRANSLATIONS

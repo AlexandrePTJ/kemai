@@ -526,15 +526,15 @@
     <name>Durations</name>
     <message>
         <source>%1h %2m</source>
-        <translation>%1 ó %2 p</translation>
+        <translation>%1&#xa0;ó %2&#xa0;p</translation>
     </message>
     <message>
         <source>%1m</source>
-        <translation>%1 p</translation>
+        <translation>%1&#xa0;p</translation>
     </message>
     <message>
         <source>%1h</source>
-        <translation>%1 ó</translation>
+        <translation>%1&#xa0;ó</translation>
     </message>
 </context>
 <context>
