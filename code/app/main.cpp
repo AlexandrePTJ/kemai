@@ -11,6 +11,7 @@
 #include <QLoggingCategory>
 #include <QQmlApplicationEngine>
 #include <QScopeGuard>
+#include <QTranslator>
 
 #include "context/logJournal.h"
 #include "kemaiConfig.h"
@@ -131,6 +132,17 @@ int main(int argc, char *argv[])
         {
             auto fontFamilies = QFontDatabase::applicationFontFamilies(fontId);
             QApplication::setFont(fontFamilies.first());
+        }
+
+        // English plural forms ("1 entry", "2 entries"): the source texts only have one form
+        QTranslator englishPlurals;
+        if (englishPlurals.load(":/i18n/Kemai_en.qm"))
+        {
+            QApplication::installTranslator(&englishPlurals);
+        }
+        else
+        {
+            spdlog::warn("Failed to load the English plural forms");
         }
 
         // Setup QML and run

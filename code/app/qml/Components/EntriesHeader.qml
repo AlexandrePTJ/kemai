@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 pragma ComponentBehavior: Bound
 
+import "Durations.js" as Durations
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -11,8 +12,8 @@ import Kemai
 Item {
     id: root
 
-    property string todayDuration: "0h 00m"
-    property string weekDuration: "0h 00m"
+    property int todayMinutes: 0
+    property int weekMinutes: 0
     property bool refreshing: false
     // Narrow window: "WK" for the week total, tighter spacing
     property bool narrow: false
@@ -110,14 +111,14 @@ Item {
             }
 
             Stat {
-                label: "Today"
-                value: root.todayDuration
+                label: qsTr("Today")
+                value: Durations.clock(root.todayMinutes)
             }
 
             Stat {
                 id: weekStat
-                label: root.narrow ? "Wk" : "Week"
-                value: root.weekDuration
+                label: root.narrow ? qsTr("Wk", "short for Week") : qsTr("Week")
+                value: Durations.clock(root.weekMinutes)
 
                 HoverHandler {
                     id: weekHover
@@ -125,7 +126,7 @@ Item {
 
                 ToolTip.visible: weekHover.hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Current week, Mon – Sun, whatever the period shown"
+                ToolTip.text: qsTr("Current week, Mon – Sun, whatever the period shown")
             }
         }
 
@@ -141,7 +142,7 @@ Item {
 
             ToolTip.visible: refreshButton.hovered
             ToolTip.delay: 500
-            ToolTip.text: "Refresh"
+            ToolTip.text: qsTr("Refresh")
 
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor

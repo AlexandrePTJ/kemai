@@ -46,7 +46,7 @@ AbstractButton {
             }
 
             Text {
-                text: root.saved ? "Saved" : root.text
+                text: root.saved ? qsTr("Saved") : root.text
                 color: root._textColor
                 font.pixelSize: Theme.fontSizeMedium
                 font.weight: Font.Medium

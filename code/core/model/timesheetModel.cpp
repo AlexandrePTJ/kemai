@@ -10,7 +10,6 @@
 // Qt headers
 #include <QDate>
 #include <QDateTime>
-#include <QLocale>
 
 // Project headers
 #include <misc/formatHelpers.h>
@@ -19,9 +18,7 @@ namespace kemai
 {
     TimesheetModel::TimesheetModel(QObject *parent):
     QAbstractListModel(parent),
-    m_todayDuration(QStringLiteral("0h 00m")),
-    m_weekDuration(QStringLiteral("0h 00m")),
-    m_dateLabel(QLocale().toString(QDate::currentDate(), QStringLiteral("ddd, MMM d")))
+    m_today(QDate::currentDate())
     {
     }
 
@@ -193,9 +190,6 @@ namespace kemai
             return FormatHelpers::formatDuration(ts.beginAt.secsTo(endTime));
         }
 
-        case TimesheetRole::TimeRange:
-            return FormatHelpers::formatTimeRange(ts.beginAt, ts.endAt);
-
         case TimesheetRole::ActivityId:
             return ts.activity.id;
 
@@ -248,7 +242,6 @@ namespace kemai
             {magic_enum::enum_integer(TimesheetRole::ActivityName),  "activityName" },
             {magic_enum::enum_integer(TimesheetRole::Description),   "description"  },
             {magic_enum::enum_integer(TimesheetRole::Duration),      "duration"     },
-            {magic_enum::enum_integer(TimesheetRole::TimeRange),     "timeRange"    },
             {magic_enum::enum_integer(TimesheetRole::ActivityId),    "activityId"   },
             {magic_enum::enum_integer(TimesheetRole::ProjectId),     "projectId"    },
             {magic_enum::enum_integer(TimesheetRole::TimesheetId),   "timesheetId"  },
@@ -300,25 +293,25 @@ namespace kemai
             if (!ts.endAt.isValid() || ts.beginAt > recently)
             {
                 const auto idx = index(row);
-                emit       dataChanged(idx, idx, {magic_enum::enum_integer(TimesheetRole::Duration), magic_enum::enum_integer(TimesheetRole::TimeRange), magic_enum::enum_integer(TimesheetRole::Planned)});
+                emit       dataChanged(idx, idx, {magic_enum::enum_integer(TimesheetRole::Duration), magic_enum::enum_integer(TimesheetRole::Planned)});
             }
         }
         computeAggregates();
     }
 
-    QString TimesheetModel::todayDuration() const
+    int TimesheetModel::todayMinutes() const
     {
-        return m_todayDuration;
+        return m_todayMinutes;
     }
 
-    QString TimesheetModel::weekDuration() const
+    int TimesheetModel::weekMinutes() const
     {
-        return m_weekDuration;
+        return m_weekMinutes;
     }
 
-    QString TimesheetModel::dateLabel() const
+    QDateTime TimesheetModel::today() const
     {
-        return m_dateLabel;
+        return m_today.startOfDay();
     }
 
     void TimesheetModel::computeAggregates()
@@ -348,21 +341,20 @@ namespace kemai
             }
         }
 
-        const auto newToday = FormatHelpers::formatDurationShort(todaySeconds);
-        const auto newWeek  = FormatHelpers::formatDurationShort(weekSeconds);
-        const auto newLabel = QLocale().toString(todayLocal, QStringLiteral("ddd, MMM d"));
+        const auto newToday = static_cast<int>(todaySeconds / 60);
+        const auto newWeek  = static_cast<int>(weekSeconds / 60);
 
-        // Day changed (midnight): every range's "Yesterday"/day prefix shifts, not only active rows
-        if (m_dateLabel != newLabel && !m_shown.isEmpty())
+        // Day changed (midnight): every row may stop being planned, not only active ones
+        if (m_today != todayLocal && !m_shown.isEmpty())
         {
-            emit dataChanged(index(0), index(static_cast<int>(m_shown.size()) - 1), {magic_enum::enum_integer(TimesheetRole::TimeRange), magic_enum::enum_integer(TimesheetRole::Planned)});
+            emit dataChanged(index(0), index(static_cast<int>(m_shown.size()) - 1), {magic_enum::enum_integer(TimesheetRole::Planned)});
         }
 
-        if (m_todayDuration != newToday || m_weekDuration != newWeek || m_dateLabel != newLabel)
+        if (m_todayMinutes != newToday || m_weekMinutes != newWeek || m_today != todayLocal)
         {
-            m_todayDuration = newToday;
-            m_weekDuration  = newWeek;
-            m_dateLabel     = newLabel;
+            m_todayMinutes = newToday;
+            m_weekMinutes  = newWeek;
+            m_today        = todayLocal;
             emit aggregatesChanged();
         }
     }

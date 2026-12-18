@@ -40,17 +40,17 @@ AbstractButton {
     // "Last checked today at 08:42"
     function lastCheckedText(when) {
         if (!when || isNaN(when.getTime()))
-            return "Never checked"
+            return qsTr("Never checked")
         const day = new Date(when.getFullYear(), when.getMonth(), when.getDate())
         const today = new Date()
         today.setHours(0, 0, 0, 0)
         const days = Math.round((today - day) / 86400000)
         const time = Qt.formatTime(when, "HH:mm")
         if (days === 0)
-            return "Last checked today at " + time
+            return qsTr("Last checked today at %1").arg(time)
         if (days === 1)
-            return "Last checked yesterday at " + time
-        return "Last checked on " + Qt.formatDate(when, "d MMM")
+            return qsTr("Last checked yesterday at %1").arg(time)
+        return qsTr("Last checked on %1").arg(when.toLocaleDateString(Qt.locale(), qsTr("d MMM", "date format")))
     }
 
     function displayHost(url) {
@@ -64,7 +64,7 @@ AbstractButton {
 
     ToolTip.visible: root.hovered && !menu.opened
     ToolTip.delay: 600
-    ToolTip.text: "Account"
+    ToolTip.text: qsTr("Account")
 
     onClicked: menu.opened ? menu.close() : menu.open()
 
@@ -197,7 +197,7 @@ AbstractButton {
             MenuEntry {
                 objectName: "openKimaiMenuItem"
                 iconName: "globe"
-                text: "Open Kimai in the browser"
+                text: qsTr("Open Kimai in the browser")
                 trailingIcon: "external-link"
                 onClicked: {
                     menu.close()
@@ -220,7 +220,7 @@ AbstractButton {
                 objectName: "settingsMenuItem"
                 visible: root.settingsAvailable
                 iconName: "settings"
-                text: "Settings…"
+                text: qsTr("Settings…")
                 onClicked: {
                     menu.close()
                     root.settingsRequested()
@@ -230,7 +230,7 @@ AbstractButton {
             MenuEntry {
                 objectName: "logJournalMenuItem"
                 iconName: "list"
-                text: "Log journal…"
+                text: qsTr("Log journal…")
                 onClicked: {
                     menu.close()
                     root.logJournalRequested()
@@ -241,7 +241,7 @@ AbstractButton {
                 objectName: "checkUpdatesMenuItem"
                 visible: root.updates !== null && root.updates.enabled && !root.updates.devBuild
                 iconName: "refresh-cw"
-                text: "Check for updates"
+                text: qsTr("Check for updates")
                 detail: root.updates !== null && root.updates.preferences ? root.lastCheckedText(root.updates.preferences.lastUpdateCheck) : ""
                 onClicked: {
                     menu.close()
@@ -252,7 +252,7 @@ AbstractButton {
             MenuEntry {
                 objectName: "aboutMenuItem"
                 iconName: "info"
-                text: "About Kemai"
+                text: qsTr("About Kemai")
                 onClicked: {
                     menu.close()
                     root.aboutRequested()
@@ -273,8 +273,8 @@ AbstractButton {
                 id: logoutItem
                 objectName: "logoutMenuItem"
                 iconName: "log-out"
-                text: "Log out"
-                detail: root.timerRunning ? "Your timer keeps running on Kimai" : "Auto-login will be turned off"
+                text: qsTr("Log out")
+                detail: root.timerRunning ? qsTr("Your timer keeps running on Kimai") : qsTr("Auto-login will be turned off")
                 detailColor: root.timerRunning ? Theme.colorAccentGreen : Theme.colorTextSecondary
                 detailDot: root.timerRunning
                 onClicked: {

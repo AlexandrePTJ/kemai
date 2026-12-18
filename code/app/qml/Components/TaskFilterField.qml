@@ -9,16 +9,16 @@ Rectangle {
     id: root
 
     property alias text: filterInput.text
-    property string placeholder: "Filter tasks"
+    property string placeholder: qsTr("Filter tasks")
     // "2 of 7", shown while filtering
     property string matchText: ""
     readonly property bool inputFocused: filterInput.activeFocus
 
     // Escape, or the focus lost with no text (the narrow header folds the field back)
-    signal dismissed()
+    signal dismissed
 
     function focusInput() {
-        filterInput.forceActiveFocus();
+        filterInput.forceActiveFocus()
     }
 
     implicitWidth: 220
@@ -59,12 +59,12 @@ Rectangle {
             font.pixelSize: Theme.fontSizeSmall
             clip: true
             Keys.onEscapePressed: {
-                filterInput.text = "";
-                root.dismissed();
+                filterInput.text = ""
+                root.dismissed()
             }
             onActiveFocusChanged: {
                 if (!filterInput.activeFocus && filterInput.text === "") {
-                    root.dismissed();
+                    root.dismissed()
                 }
             }
 
@@ -75,7 +75,6 @@ Rectangle {
                 color: Theme.colorTextDim
                 font.pixelSize: Theme.fontSizeSmall
             }
-
         }
 
         Text {
@@ -100,9 +99,6 @@ Rectangle {
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor
             }
-
         }
-
     }
-
 }

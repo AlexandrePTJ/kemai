@@ -3,6 +3,7 @@
 #pragma once
 
 // Qt headers
+#include <QDateTime>
 #include <QObject>
 #include <QtQmlIntegration/qqmlintegration.h>
 
@@ -19,5 +20,9 @@ namespace kemai
         explicit QmlFormatHelpers(QObject *parent = nullptr);
 
         Q_INVOKABLE static QString formatDuration(qint64 totalSeconds);
+
+        // "Yesterday 16:00 – 18:10": see FormatHelpers::formatTimeRange. The words come from QML (qsTr), so that the
+        // binding follows a change of language; `today` is any time of the current day
+        Q_INVOKABLE static QString timeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDateTime &today, const QString &todayWord, const QString &yesterdayWord, const QString &nowWord, const QString &dateFormat);
     };
 } // namespace kemai

@@ -37,9 +37,9 @@ Popup {
     SettingsSection {
         id: certificatesSection
         key: "certificates"
-        title: "Trusted certificates"
-        navLabel: "Certificates"
-        description: "Server certificates you chose to trust although they couldn't be verified."
+        title: qsTr("Trusted certificates")
+        navLabel: qsTr("Certificates")
+        description: qsTr("Server certificates you chose to trust although they couldn't be verified.")
         icon: "shield-check"
         content: Component {
             ColumnLayout {
@@ -74,7 +74,7 @@ Popup {
                         Text {
                             Layout.alignment: Qt.AlignHCenter
                             Layout.topMargin: 4
-                            text: "No trusted certificates"
+                            text: qsTr("No trusted certificates")
                             color: Theme.colorTextPrimary
                             font.pixelSize: Theme.fontSizeMedium
                             font.weight: Font.Medium
@@ -83,7 +83,7 @@ Popup {
                         Text {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
-                            text: "When you connect to a server whose certificate can't be verified and choose to trust it, it appears here."
+                            text: qsTr("When you connect to a server whose certificate can't be verified and choose to trust it, it appears here.")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.Wrap
@@ -169,7 +169,7 @@ Popup {
                                             spacing: 10
 
                                             Text {
-                                                text: "SHA-256 " + certificateRow.shortSha
+                                                text: "SHA-256 " + certificateRow.shortSha // notr
                                                 color: Theme.colorTextSecondary
                                                 font.family: Theme.fontFamilyMono
                                                 font.pixelSize: Theme.fontSizeXSmall
@@ -184,7 +184,7 @@ Popup {
                                             }
 
                                             Text {
-                                                text: (certificateRow.modelData.expired ? "Expired " : "Expires ") + Qt.formatDate(certificateRow.modelData.expiresAt, "d MMM yyyy")
+                                                text: (certificateRow.modelData.expired ? qsTr("Expired %1") : qsTr("Expires %1")).arg(certificateRow.modelData.expiresAt.toLocaleDateString(Qt.locale(), qsTr("d MMM yyyy", "date format")))
                                                 color: certificateRow.modelData.expired ? Theme.colorAccentRed : Theme.colorTextSecondary
                                                 font.pixelSize: Theme.fontSizeXSmall
                                                 font.features: Theme.fontFeaturesTabular
@@ -201,7 +201,7 @@ Popup {
 
                                         ToolTip.visible: removeButton.hovered
                                         ToolTip.delay: 500
-                                        ToolTip.text: "Stop trusting"
+                                        ToolTip.text: qsTr("Stop trusting")
 
                                         HoverHandler {
                                             cursorShape: Qt.PointingHandCursor
@@ -257,7 +257,7 @@ Popup {
 
                                             Text {
                                                 Layout.fillWidth: true
-                                                text: "Stop trusting " + certificateRow.modelData.host + "?"
+                                                text: qsTr("Stop trusting %1?").arg(certificateRow.modelData.host)
                                                 color: Theme.colorTextPrimary
                                                 font.pixelSize: Theme.fontSizeMedium
                                                 font.weight: Font.DemiBold
@@ -266,7 +266,7 @@ Popup {
 
                                             Text {
                                                 Layout.fillWidth: true
-                                                text: "Kemai will ask again at the next connection."
+                                                text: qsTr("Kemai will ask again at the next connection.")
                                                 color: Theme.colorTextSecondary
                                                 font.pixelSize: Theme.fontSizeSmall
                                                 elide: Text.ElideRight
@@ -275,14 +275,14 @@ Popup {
 
                                         DialogButton {
                                             id: keepButton
-                                            text: "Keep"
+                                            text: qsTr("Keep")
                                             onClicked: root._confirmRemoveHost = ""
                                             Keys.onEscapePressed: root._confirmRemoveHost = ""
                                         }
 
                                         DialogButton {
                                             variant: "danger"
-                                            text: "Remove"
+                                            text: qsTr("Remove")
                                             onClicked: {
                                                 root.kemaiContext.removeTrustedCertificate(certificateRow.modelData.host)
                                                 root._confirmRemoveHost = ""
@@ -305,22 +305,22 @@ Popup {
     SettingsSection {
         id: windowSection
         key: "window"
-        title: "Window"
-        description: "What happens when you close or minimize Kemai."
+        title: qsTr("Window")
+        description: qsTr("What happens when you close or minimize Kemai.")
         icon: "app-window"
         content: Component {
             ColumnLayout {
                 id: windowRows
 
                 readonly property AppPreferences preferences: root.kemaiContext.preferences
-                readonly property string noTray: root.tray !== null && root.tray.available ? "" : "Your desktop provides no tray area."
+                readonly property string noTray: root.tray !== null && root.tray.available ? "" : qsTr("Your desktop provides no tray area.")
 
                 spacing: 0
 
                 SettingsRow {
                     Layout.fillWidth: true
-                    title: "Close to tray"
-                    description: "Closing the window keeps Kemai running in the tray. Quit from the tray menu."
+                    title: qsTr("Close to tray")
+                    description: qsTr("Closing the window keeps Kemai running in the tray. Quit from the tray menu.")
                     unavailableReason: windowRows.noTray
                     control: SettingsToggle {
                         objectName: "closeToTrayToggle"
@@ -332,8 +332,8 @@ Popup {
                 SettingsRow {
                     Layout.fillWidth: true
                     last: true
-                    title: "Minimize to tray"
-                    description: "Minimizing hides the window from the taskbar. Click the tray icon to bring it back."
+                    title: qsTr("Minimize to tray")
+                    description: qsTr("Minimizing hides the window from the taskbar. Click the tray icon to bring it back.")
                     unavailableReason: windowRows.noTray
                     control: SettingsToggle {
                         objectName: "minimizeToTrayToggle"
@@ -348,8 +348,8 @@ Popup {
     SettingsSection {
         id: updatesSection
         key: "updates"
-        title: "Updates"
-        description: "Kemai " + root.updates.currentVersion + (root.updates.channel === "alpha" ? " alpha" : "")
+        title: qsTr("Updates")
+        description: "Kemai " + root.updates.currentVersion + (root.updates.channel === "alpha" ? " alpha" : "") // notr
         icon: "download"
         content: Component {
             ColumnLayout {
@@ -361,11 +361,11 @@ Popup {
                 readonly property string reason: {
                     switch (root.updates.failure) {
                     case UpdateNotifier.NoNetwork:
-                        return "No connection to the update server. Try again later."
+                        return qsTr("No connection to the update server. Try again later.")
                     case UpdateNotifier.ServerError:
-                        return "GitHub didn't answer (server error). Try again later."
+                        return qsTr("GitHub didn't answer (server error). Try again later.")
                     }
-                    return "GitHub sent an unexpected response. Try again later."
+                    return qsTr("GitHub sent an unexpected response. Try again later.")
                 }
 
                 spacing: 0
@@ -373,9 +373,9 @@ Popup {
                 SettingsRow {
                     Layout.fillWidth: true
                     last: root.updates.devBuild
-                    title: "Check for a new version at start"
-                    description: "Kemai asks GitHub once when it starts. Nothing is installed without you."
-                    unavailableReason: root.updates.devBuild ? "Development build — update checks are off." : ""
+                    title: qsTr("Check for a new version at start")
+                    description: qsTr("Kemai asks GitHub once when it starts. Nothing is installed without you.")
+                    unavailableReason: root.updates.devBuild ? qsTr("Development build — update checks are off.") : ""
                     control: SettingsToggle {
                         objectName: "checkUpdatesAtStartToggle"
                         checked: updateRows.preferences.checkUpdatesAtStart && !root.updates.devBuild
@@ -388,13 +388,13 @@ Popup {
                     visible: !root.updates.devBuild
                     Layout.fillWidth: true
                     last: updateRows.preferences.ignoredVersion === ""
-                    title: "Check now"
-                    description: "Looks for a newer release of the " + (root.updates.channel === "stable" ? "stable" : "alpha") + " channel on GitHub."
+                    title: qsTr("Check now")
+                    description: root.updates.channel === "stable" ? qsTr("Looks for a newer release of the stable channel on GitHub.") : qsTr("Looks for a newer release of the alpha channel on GitHub.")
                     control: DialogButton {
                         objectName: "checkNowButton"
                         implicitHeight: 28
                         iconName: "refresh-cw"
-                        text: "Check now"
+                        text: qsTr("Check now")
                         enabled: updateRows.result !== UpdateNotifier.Checking
                         onClicked: root.updates.checkNow(UpdateNotifier.Settings)
                     }
@@ -423,7 +423,7 @@ Popup {
                         }
 
                         Text {
-                            text: "Checking for updates…"
+                            text: qsTr("Checking for updates…")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -442,7 +442,7 @@ Popup {
                         }
 
                         Text {
-                            text: "<b>Kemai is up to date.</b> Checked just now."
+                            text: qsTr("<b>Kemai is up to date.</b> Checked just now.")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -485,7 +485,7 @@ Popup {
 
                                     Text {
                                         Layout.fillWidth: true
-                                        text: "Version " + root.updates.latestVersion + (root.updates.latestPrerelease ? " alpha" : "") + " is available"
+                                        text: qsTr("Version %1 is available").arg(root.updates.latestVersion + (root.updates.latestPrerelease ? " alpha" : "")) // notr
                                         color: Theme.colorTextPrimary
                                         font.pixelSize: Theme.fontSizeMedium
                                         font.weight: Font.DemiBold
@@ -494,7 +494,7 @@ Popup {
                                     }
 
                                     Text {
-                                        text: "You have " + root.updates.currentVersion + "."
+                                        text: qsTr("You have %1.").arg(root.updates.currentVersion)
                                         color: Theme.colorTextSecondary
                                         font.pixelSize: Theme.fontSizeSmall
                                         font.features: Theme.fontFeaturesTabular
@@ -509,7 +509,7 @@ Popup {
                                 DialogButton {
                                     implicitHeight: 28
                                     variant: "ghost"
-                                    text: "Ignore this version"
+                                    text: qsTr("Ignore this version")
                                     onClicked: {
                                         updateRows.preferences.ignoredVersion = root.updates.latestVersion
                                         root.updates.reset()
@@ -520,7 +520,7 @@ Popup {
                                     implicitHeight: 28
                                     variant: "primary"
                                     iconName: "external-link"
-                                    text: "See the release"
+                                    text: qsTr("See the release")
                                     onClicked: Qt.openUrlExternally(root.updates.releaseUrl)
                                 }
                             }
@@ -558,7 +558,7 @@ Popup {
                                 spacing: 2
 
                                 Text {
-                                    text: "Couldn't check for updates"
+                                    text: qsTr("Couldn't check for updates")
                                     color: Theme.colorTextPrimary
                                     font.pixelSize: Theme.fontSizeMedium
                                     font.weight: Font.DemiBold
@@ -580,13 +580,13 @@ Popup {
                     visible: !root.updates.devBuild && updateRows.preferences.ignoredVersion !== ""
                     Layout.fillWidth: true
                     last: true
-                    title: "Ignored version"
-                    description: "You chose to skip <b>" + updateRows.preferences.ignoredVersion + "</b>. Kemai won't mention it again."
+                    title: qsTr("Ignored version")
+                    description: qsTr("You chose to skip <b>%1</b>. Kemai won't mention it again.").arg(updateRows.preferences.ignoredVersion)
                     control: DialogButton {
                         objectName: "stopIgnoringButton"
                         implicitHeight: 28
                         variant: "ghost"
-                        text: "Stop ignoring"
+                        text: qsTr("Stop ignoring")
                         onClicked: updateRows.preferences.ignoredVersion = ""
                     }
                 }
@@ -597,8 +597,8 @@ Popup {
     SettingsSection {
         id: inactivitySection
         key: "inactivity"
-        title: "Inactivity"
-        description: "Stop a running timer when you step away."
+        title: qsTr("Inactivity")
+        description: qsTr("Stop a running timer when you step away.")
         icon: "moon"
         content: Component {
             ColumnLayout {
@@ -610,9 +610,9 @@ Popup {
 
                 SettingsRow {
                     Layout.fillWidth: true
-                    title: "Stop the timer when idle"
-                    description: "No keyboard or mouse activity for the chosen time. The entry ends when activity stopped."
-                    unavailableReason: root.presence.idleSupported ? "" : "This desktop session doesn't report idle time."
+                    title: qsTr("Stop the timer when idle")
+                    description: qsTr("No keyboard or mouse activity for the chosen time. The entry ends when activity stopped.")
+                    unavailableReason: root.presence.idleSupported ? "" : qsTr("This desktop session doesn't report idle time.")
                     control: SettingsToggle {
                         objectName: "stopOnIdleToggle"
                         checked: inactivityRows.preferences.stopOnIdle
@@ -625,7 +625,8 @@ Popup {
                         enabled: root.presence.idleSupported
 
                         Text {
-                            text: "After"
+                            //: Followed by a number field then "minutes": stop the timer after 10 minutes
+                            text: qsTr("After")
                             color: root.presence.idleSupported ? Theme.colorTextPrimary : Theme.colorTextDim
                             font.pixelSize: Theme.fontSizeMedium
                         }
@@ -639,7 +640,8 @@ Popup {
                         }
 
                         Text {
-                            text: "minutes"
+                            //: After a number field: stop the timer after 10 minutes
+                            text: qsTr("minutes")
                             color: root.presence.idleSupported ? Theme.colorTextPrimary : Theme.colorTextDim
                             font.pixelSize: Theme.fontSizeMedium
                         }
@@ -656,9 +658,9 @@ Popup {
                 SettingsRow {
                     Layout.fillWidth: true
                     last: true
-                    title: "Stop the timer when the session is locked"
-                    description: "The entry ends at the moment the screen was locked."
-                    unavailableReason: root.presence.lockSupported ? "" : "This desktop session doesn't report screen locking."
+                    title: qsTr("Stop the timer when the session is locked")
+                    description: qsTr("The entry ends at the moment the screen was locked.")
+                    unavailableReason: root.presence.lockSupported ? "" : qsTr("This desktop session doesn't report screen locking.")
                     control: SettingsToggle {
                         objectName: "stopOnLockToggle"
                         checked: inactivityRows.preferences.stopOnLock
@@ -727,7 +729,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "Settings"
+                text: qsTr("Settings")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeNormal
                 font.weight: Font.DemiBold
@@ -785,7 +787,7 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     textFormat: Text.StyledText
-                    text: "<b>Changes are kept for this session only.</b> <font color=\"" + Theme.colorTextSecondary + "\">Kemai couldn't read its settings file, so it won't overwrite it.</font>"
+                    text: "<b>" + qsTr("Changes are kept for this session only.") + "</b> <font color=\"" + Theme.colorTextSecondary + "\">" + qsTr("Kemai couldn't read its settings file, so it won't overwrite it.") + "</font>"
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeSmall
                     // 12 px at 1.45

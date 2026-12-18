@@ -96,13 +96,13 @@ Popup {
         root._customers = root.sessionContext.customerChoices().map(c => ({
                     key: c.id,
                     label: c.name,
-                    meta: c.projectCount === 1 ? "1 project" : c.projectCount + " projects"
+                    meta: qsTr("%n projects", "", c.projectCount)
                 }))
         root._globals = root.sessionContext.globalActivityChoices().map(a => ({
                     key: a.id,
                     label: a.name,
                     color: a.color,
-                    meta: "global"
+                    meta: qsTr("global")
                 }))
         if (root._countries.length === 0) {
             root._countries = reference.countries().map(c => ({
@@ -168,13 +168,13 @@ Popup {
     // What the form will create, for the header: "customer, project, activity"
     readonly property string _createdKinds: {
         if (root._form === "activity")
-            return "activity"
+            return qsTr("activity")
         const kinds = []
         if (root._newCustomer)
-            kinds.push("customer")
-        kinds.push("project")
+            kinds.push(qsTr("customer"))
+        kinds.push(qsTr("project"))
         if (root._activityMode === 1)
-            kinds.push("activity")
+            kinds.push(qsTr("activity"))
         return kinds.join(", ")
     }
 
@@ -239,7 +239,7 @@ Popup {
                 root._steps = [
                     {
                         kind: "activity",
-                        label: "Activity",
+                        label: qsTr("Activity"),
                         status: "todo",
                         id: 0
                     }
@@ -249,20 +249,20 @@ Popup {
                 if (root._newCustomer)
                     steps.push({
                         kind: "customer",
-                        label: "Customer",
+                        label: qsTr("Customer"),
                         status: "todo",
                         id: 0
                     })
                 steps.push({
                     kind: "project",
-                    label: "Project",
+                    label: qsTr("Project"),
                     status: "todo",
                     id: 0
                 })
                 if (root._activityMode === 1)
                     steps.push({
                         kind: "activity",
-                        label: "Activity",
+                        label: qsTr("Activity"),
                         status: "todo",
                         id: 0
                     })
@@ -289,7 +289,7 @@ Popup {
             const existing = root.sessionContext.findActivity(name, scopeProject)
             if (existing.id !== undefined) {
                 const project = root._item(root._projects, root._activityProjectId)
-                root._activityNameError = "“" + existing.name + "” already exists" + (root._activityGlobal ? " as a global activity." : " in " + project.label + ".")
+                root._activityNameError = root._activityGlobal ? qsTr("“%1” already exists as a global activity.").arg(existing.name) : qsTr("“%1” already exists in %2.").arg(existing.name).arg(project.label)
                 root._useExisting = () => root._choosePair(root._activityProjectId, existing.id, project.label, existing.name)
                 return false
             }
@@ -299,14 +299,14 @@ Popup {
         if (root._newCustomer) {
             const customer = root.sessionContext.findCustomer(customerNameField.text.trim())
             if (customer.id !== undefined) {
-                root._customerNameError = "“" + customer.name + "” already exists."
+                root._customerNameError = qsTr("“%1” already exists.").arg(customer.name)
                 root._useExisting = () => root._useCustomer(customer.id)
                 return false
             }
         } else {
             const project = root.sessionContext.findProject(projectNameField.text.trim(), root._customerId)
             if (project.id !== undefined) {
-                root._projectNameError = "“" + project.name + "” already exists in " + project.customerName + "."
+                root._projectNameError = qsTr("“%1” already exists in %2.").arg(project.name).arg(project.customerName)
                 root._useExisting = () => {
                     // Track on the existing project instead: the activity form, project chosen
                     activityNameField.text = root._activityMode === 1 ? newActivityField.text.trim() : ""
@@ -420,51 +420,48 @@ Popup {
         if (root._error === null)
             return null
         const e = root._error
-        const plural = {
-            customer: "customers",
-            project: "projects",
-            activity: "activities"
-        }[e.resource]
         const done = root._steps.filter(s => s.status === "done")
         if (done.length > 0) {
-            const created = done.map(s => s.label).join(", ")
-            const remaining = root._steps.filter(s => s.status !== "done").map(s => s.label.toLowerCase()).join(" and ")
+            // Steps run in this order: customer, project, activity
+            const projectFailed = e.resource === "project"
+            const title = projectFailed ? qsTr("Customer created, project not created") : done.length > 1 ? qsTr("Customer and project created, activity not created") : qsTr("Project created, activity not created")
+            const next = !projectFailed ? qsTr("What was created stays in Kimai — Retry creates only the activity.") : root._steps.some(s => s.kind === "activity") ? qsTr("What was created stays in Kimai — Retry creates only the project and activity.") : qsTr("What was created stays in Kimai — Retry creates only the project.")
             return {
                 icon: e.kind === SessionController.NoNetwork ? "wifi-off" : "circle-alert",
-                title: created + " created, " + e.resource + " not created",
-                detail: (e.kind === SessionController.InvalidValue && e.detail !== "" ? e.detail + " " : "") + "What was created stays in Kimai — Retry creates only the " + remaining + "."
+                title: title,
+                detail: (e.kind === SessionController.InvalidValue && e.detail !== "" ? e.detail + " " : "") + next
             }
         }
         switch (e.kind) {
         case SessionController.Forbidden:
             return {
                 icon: "lock",
-                title: "Kimai refused — you can't create " + plural,
-                detail: "Your account lacks this permission. Pick an existing " + e.resource + " or ask a Kimai admin."
+                title: e.resource === "customer" ? qsTr("Kimai refused — you can't create customers") : e.resource === "project" ? qsTr("Kimai refused — you can't create projects") : qsTr("Kimai refused — you can't create activities"),
+                detail: e.resource === "customer" ? qsTr("Your account lacks this permission. Pick an existing customer or ask a Kimai admin.") : e.resource === "project" ? qsTr("Your account lacks this permission. Pick an existing project or ask a Kimai admin.") : qsTr("Your account lacks this permission. Pick an existing activity or ask a Kimai admin.")
             }
         case SessionController.InvalidValue:
             return {
                 icon: "circle-alert",
-                title: "Kimai refused — invalid value",
+                title: qsTr("Kimai refused — invalid value"),
                 detail: (e.field !== "" ? e.field.charAt(0).toUpperCase() + e.field.slice(1) + ": " : "") + e.detail
             }
         case SessionController.NoNetwork:
             return {
                 icon: "wifi-off",
-                title: "Couldn't create — no connection",
-                detail: "Nothing was created. Your values are kept; check the network and retry."
+                title: qsTr("Couldn't create — no connection"),
+                detail: qsTr("Nothing was created. Your values are kept; check the network and retry.")
             }
         case SessionController.ServerError:
             return {
                 icon: "circle-alert",
-                title: "Couldn't create — server error",
-                detail: "Kimai returned an error. Your values are kept; retry in a moment."
+                title: qsTr("Couldn't create — server error"),
+                detail: qsTr("Kimai returned an error. Your values are kept; retry in a moment.")
             }
         default:
             return {
                 icon: "circle-alert",
-                title: "Couldn't create — unexpected error",
-                detail: e.detail !== "" ? e.detail : "Your values are kept; retry in a moment."
+                title: qsTr("Couldn't create — unexpected error"),
+                detail: e.detail !== "" ? e.detail : qsTr("Your values are kept; retry in a moment.")
             }
         }
     }
@@ -558,7 +555,7 @@ Popup {
             }
 
             Text {
-                text: root._form === "activity" ? "New activity" : "New project"
+                text: root._form === "activity" ? qsTr("New activity") : qsTr("New project")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeNormal
                 font.weight: Font.DemiBold
@@ -566,7 +563,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "in Kimai · " + root._createdKinds
+                text: qsTr("in Kimai · %1").arg(root._createdKinds)
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideRight
@@ -681,10 +678,10 @@ Popup {
                 FormField {
                     visible: root._form === "activity"
                     Layout.fillWidth: true
-                    label: "Activity name"
-                    note: "from your search"
+                    label: qsTr("Activity name")
+                    note: qsTr("from your search")
                     error: root._activityNameError
-                    linkText: root._activityNameError !== "" ? "Use it" : ""
+                    linkText: root._activityNameError !== "" ? qsTr("Use it") : ""
                     onLinkActivated: root._useExisting()
 
                     FormTextField {
@@ -700,11 +697,11 @@ Popup {
                 FormField {
                     visible: root._form === "activity"
                     Layout.fillWidth: true
-                    label: "Belongs to"
+                    label: qsTr("Belongs to")
 
                     SegmentedControl {
                         Layout.fillWidth: true
-                        options: ["One project", "Global — any project"]
+                        options: [qsTr("One project"), qsTr("Global — any project")]
                         currentIndex: root._activityGlobal ? 1 : 0
                         onActivated: index => {
                             root._activityGlobal = index === 1
@@ -716,15 +713,15 @@ Popup {
                 FormField {
                     visible: root._form === "activity"
                     Layout.fillWidth: true
-                    label: root._activityGlobal ? "Track it on project" : "Project"
-                    note: root._activityGlobal ? "needed for this time entry only" : ""
+                    label: root._activityGlobal ? qsTr("Track it on project") : qsTr("Project")
+                    note: root._activityGlobal ? qsTr("needed for this time entry only") : ""
 
                     SearchSelect {
                         Layout.fillWidth: true
                         items: root._projects
                         currentKey: root._activityProjectId
-                        placeholder: "Choose a project"
-                        createLabel: "New project… <font color=\"" + Theme.colorTextSecondary + "\">(opens project form)</font>"
+                        placeholder: qsTr("Choose a project")
+                        createLabel: qsTr("New project…") + " <font color=\"" + Theme.colorTextSecondary + "\">" + qsTr("(opens project form)") + "</font>"
                         createAlways: true
                         onSelected: item => {
                             root._activityProjectId = item.key
@@ -742,10 +739,10 @@ Popup {
                 FormField {
                     visible: root._form === "project"
                     Layout.fillWidth: true
-                    label: "Project name"
-                    note: "from your search"
+                    label: qsTr("Project name")
+                    note: qsTr("from your search")
                     error: root._projectNameError
-                    linkText: root._projectNameError !== "" ? "Use it" : ""
+                    linkText: root._projectNameError !== "" ? qsTr("Use it") : ""
                     onLinkActivated: root._useExisting()
 
                     FormTextField {
@@ -761,14 +758,14 @@ Popup {
                 FormField {
                     visible: root._form === "project" && !root._newCustomer
                     Layout.fillWidth: true
-                    label: "Customer"
+                    label: qsTr("Customer")
 
                     SearchSelect {
                         Layout.fillWidth: true
                         items: root._customers
                         currentKey: root._customerId
-                        placeholder: "Choose a customer"
-                        createLabel: "New customer {query}"
+                        placeholder: qsTr("Choose a customer")
+                        createLabel: qsTr("New customer %1")
                         createOnlyWithoutMatch: true
                         onSelected: item => {
                             root._customerId = item.key
@@ -816,7 +813,7 @@ Popup {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: "NEW CUSTOMER"
+                                text: qsTr("NEW CUSTOMER")
                                 color: Theme.colorTextPrimary
                                 font.pixelSize: Theme.fontSizeXSmall
                                 font.weight: Font.DemiBold
@@ -834,7 +831,7 @@ Popup {
                                 }
 
                                 Text {
-                                    text: "Pick existing instead"
+                                    text: qsTr("Pick existing instead")
                                     color: Theme.colorTextSecondary
                                     font.pixelSize: Theme.fontSizeSmall
 
@@ -856,9 +853,9 @@ Popup {
 
                         FormField {
                             Layout.fillWidth: true
-                            label: "Customer name"
+                            label: qsTr("Customer name")
                             error: root._customerNameError
-                            linkText: root._customerNameError !== "" ? "Use it" : ""
+                            linkText: root._customerNameError !== "" ? qsTr("Use it") : ""
                             onLinkActivated: root._useExisting()
 
                             FormTextField {
@@ -877,14 +874,14 @@ Popup {
                             FormField {
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 100
-                                label: "Country"
-                                note: "system"
+                                label: qsTr("Country")
+                                note: qsTr("system")
 
                                 SearchSelect {
                                     Layout.fillWidth: true
                                     items: root._countries
                                     currentKey: root._country
-                                    placeholder: "Choose"
+                                    placeholder: qsTr("Choose")
                                     hasError: root._error !== null && root._error.field === "country"
                                     onSelected: item => root._country = item.key
                                 }
@@ -893,14 +890,14 @@ Popup {
                             FormField {
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 100
-                                label: "Currency"
-                                note: "system"
+                                label: qsTr("Currency")
+                                note: qsTr("system")
 
                                 SearchSelect {
                                     Layout.fillWidth: true
                                     items: root._currencies
                                     currentKey: root._currency
-                                    placeholder: "Choose"
+                                    placeholder: qsTr("Choose")
                                     hasError: root._error !== null && root._error.field === "currency"
                                     onSelected: item => root._currency = item.key
                                 }
@@ -909,14 +906,14 @@ Popup {
                             FormField {
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 125
-                                label: "Timezone"
-                                note: "Kimai"
+                                label: qsTr("Timezone")
+                                note: "Kimai" // notr
 
                                 SearchSelect {
                                     Layout.fillWidth: true
                                     items: root._timezones
                                     currentKey: root._timezone
-                                    placeholder: "Choose"
+                                    placeholder: qsTr("Choose")
                                     hasError: root._error !== null && root._error.field === "timezone"
                                     onSelected: item => root._timezone = item.key
                                 }
@@ -928,7 +925,7 @@ Popup {
                 FormField {
                     visible: root._form === "project"
                     Layout.fillWidth: true
-                    label: "Activity to track"
+                    label: qsTr("Activity to track")
 
                     RowLayout {
                         Layout.fillWidth: true
@@ -937,7 +934,7 @@ Popup {
                         SegmentedControl {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
-                            options: ["Global activity", "New activity"]
+                            options: [qsTr("Global activity"), qsTr("New activity")]
                             currentIndex: root._activityMode
                             onActivated: index => root._activityMode = index
                         }
@@ -948,7 +945,7 @@ Popup {
                             Layout.preferredWidth: 1
                             items: root._globals
                             currentKey: root._globalActivityId
-                            placeholder: root._globals.length > 0 ? "Choose an activity" : "No global activity"
+                            placeholder: root._globals.length > 0 ? qsTr("Choose an activity") : qsTr("No global activity")
                             onSelected: item => root._globalActivityId = item.key
                         }
 
@@ -957,7 +954,7 @@ Popup {
                             visible: root._activityMode === 1
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
-                            hint: "Activity name"
+                            hint: qsTr("Activity name")
                             hasError: root._nameRefused("activity")
                             onAccepted: root._submit()
                         }
@@ -986,7 +983,7 @@ Popup {
 
                         Text {
                             Layout.rightMargin: 3
-                            text: "Will select"
+                            text: qsTr("Will select")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -1031,7 +1028,7 @@ Popup {
                             Text {
                                 id: globalBadge
                                 anchors.centerIn: parent
-                                text: "global"
+                                text: qsTr("global")
                                 color: Theme.colorTextSecondary
                                 font.pixelSize: Theme.fontSizeTiny
                             }
@@ -1064,7 +1061,7 @@ Popup {
             Text {
                 visible: root._steps.length <= 1
                 Layout.fillWidth: true
-                text: "Back to tracking with the new pair selected"
+                text: qsTr("Back to tracking with the new pair selected")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideRight
@@ -1124,7 +1121,7 @@ Popup {
             }
 
             DialogButton {
-                text: "Cancel"
+                text: qsTr("Cancel")
                 enabled: !root._busy
                 onClicked: root.close()
             }
@@ -1132,7 +1129,7 @@ Popup {
             DialogButton {
                 Layout.minimumWidth: 120
                 variant: "primary"
-                text: root._busy && root._spinnerShown ? "Creating…" : root._phase === "error" ? "Retry" : root._form === "activity" ? "Create activity" : "Create & select"
+                text: root._busy && root._spinnerShown ? qsTr("Creating…") : root._phase === "error" ? qsTr("Retry") : root._form === "activity" ? qsTr("Create activity") : qsTr("Create & select")
                 busy: root._busy
                 spinning: root._spinnerShown
                 enabled: root._valid || root._busy

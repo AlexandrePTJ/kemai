@@ -176,7 +176,7 @@ FocusScope {
 
                         Text {
                             visible: chip.isNew
-                            text: "new"
+                            text: qsTr("new")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeTiny
                         }
@@ -213,7 +213,7 @@ FocusScope {
                     visible: tagInput.text === "" && !tagInput.activeFocus
                     anchors.verticalCenter: parent.verticalCenter
                     leftPadding: 4
-                    text: "Add tag…"
+                    text: qsTr("Add tag…")
                     color: Theme.colorTextDim
                     font.pixelSize: Theme.fontSizeMedium
                 }
@@ -288,7 +288,7 @@ FocusScope {
 
                 Text {
                     Layout.fillWidth: true
-                    text: root._state === "loading" ? "Searching tags…" : root._state === "comma" ? "Tags can't contain commas — add them one at a time." : "Type to search tags from the server"
+                    text: root._state === "loading" ? qsTr("Searching tags…") : root._state === "comma" ? qsTr("Tags can't contain commas — add them one at a time.") : qsTr("Type to search tags from the server")
                     color: root._state === "comma" ? Theme.colorAccentRed : Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
@@ -301,7 +301,7 @@ FocusScope {
                 Layout.leftMargin: 10
                 Layout.topMargin: 6
                 Layout.bottomMargin: 4
-                text: "No existing tag matches"
+                text: qsTr("No existing tag matches")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
             }
@@ -334,7 +334,7 @@ FocusScope {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "Add <b>“" + tagInput.text.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;") + "”</b>"
+                        text: qsTr("Add %1", "a tag").arg("<b>“" + tagInput.text.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;") + "”</b>")
                         textFormat: Text.StyledText
                         color: Theme.colorTextPrimary
                         font.pixelSize: Theme.fontSizeMedium
@@ -342,7 +342,7 @@ FocusScope {
                     }
 
                     Text {
-                        text: "created on save"
+                        text: qsTr("created on save")
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                     }
@@ -428,7 +428,7 @@ FocusScope {
 
                         Text {
                             visible: suggestion.added
-                            text: "added"
+                            text: qsTr("added")
                             color: Theme.colorTextDim
                             font.pixelSize: Theme.fontSizeXSmall
                         }

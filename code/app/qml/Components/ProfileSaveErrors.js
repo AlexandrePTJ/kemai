@@ -8,13 +8,13 @@
 function reason(key) {
     switch (key) {
     case "keychainRefused":
-        return "Not saved: the system keychain refused to store the token."
+        return qsTr("Not saved: the system keychain refused to store the token.")
     case "profilesFileUnreadable":
-        return "Not saved: the profiles file could not be read."
+        return qsTr("Not saved: the profiles file could not be read.")
     case "profilesFileUnwritable":
-        return "Not saved: the profiles file could not be written."
+        return qsTr("Not saved: the profiles file could not be written.")
     default:
-        return "Not saved."
+        return qsTr("Not saved.")
     }
 }
 
@@ -22,11 +22,11 @@ function reason(key) {
 function consequence(key, name, isNew) {
     switch (key) {
     case "keychainRefused":
-        return (isNew ? "“" + name + "” was not added." : "“" + name + "” keeps its previous token, and your other changes are not saved either.") + " Check that the keychain is unlocked, then try again."
+        return (isNew ? qsTr("“%1” was not added. Check that the keychain is unlocked, then try again.") : qsTr("“%1” keeps its previous token, and your other changes are not saved either. Check that the keychain is unlocked, then try again.")).arg(name)
     case "profilesFileUnreadable":
-        return "It may be damaged or written by a newer Kemai. It was left as it is, so your other profiles are not lost."
+        return qsTr("It may be damaged or written by a newer Kemai. It was left as it is, so your other profiles are not lost.")
     case "profilesFileUnwritable":
-        return "Nothing was changed. Check the free space and permissions of your settings folder, then try again."
+        return qsTr("Nothing was changed. Check the free space and permissions of your settings folder, then try again.")
     default:
         return ""
     }

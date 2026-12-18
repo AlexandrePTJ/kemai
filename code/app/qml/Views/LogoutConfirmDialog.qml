@@ -48,7 +48,7 @@ Popup {
             Layout.leftMargin: 18
             Layout.rightMargin: 18
             Layout.topMargin: 16
-            text: "Log out while a timer is running?"
+            text: qsTr("Log out while a timer is running?")
             color: Theme.colorTextPrimary
             font.pixelSize: Theme.fontSizeNormal
             font.weight: Font.DemiBold
@@ -118,7 +118,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "It keeps running on the Kimai server and will show again when you log back in."
+                text: qsTr("It keeps running on the Kimai server and will show again when you log back in.")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeMedium
                 lineHeight: 1.45
@@ -127,7 +127,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "Auto-login will be turned off. Saved profiles are kept."
+                text: qsTr("Auto-login will be turned off. Saved profiles are kept.")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.Wrap
@@ -153,14 +153,14 @@ Popup {
 
             DialogButton {
                 id: cancelButton
-                text: "Cancel"
+                text: qsTr("Cancel")
                 onClicked: root.close()
             }
 
             DialogButton {
                 variant: "primary"
                 iconName: "log-out"
-                text: "Log out"
+                text: qsTr("Log out")
                 onClicked: {
                     root.close()
                     root.confirmed()

@@ -89,7 +89,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
 
-            text: root.isEditing ? "EDIT PROFILE" : "ADD PROFILE"
+            text: root.isEditing ? qsTr("EDIT PROFILE") : qsTr("ADD PROFILE")
             color: Theme.colorTextSecondary
             font.pixelSize: Theme.fontSizeXSmall
         }
@@ -99,7 +99,7 @@ Rectangle {
             spacing: Theme.spacingSmall
 
             FieldLabel {
-                text: "PROFILE NAME"
+                text: qsTr("PROFILE NAME")
                 changed: root.nameDiffers
             }
 
@@ -115,7 +115,7 @@ Rectangle {
             spacing: Theme.spacingSmall
 
             FieldLabel {
-                text: "HOST URL"
+                text: qsTr("HOST URL")
                 changed: root.hostDiffers
             }
 
@@ -131,7 +131,7 @@ Rectangle {
             spacing: Theme.spacingSmall
 
             FieldLabel {
-                text: "API TOKEN"
+                text: qsTr("API TOKEN")
                 changed: root.tokenDiffers
             }
 

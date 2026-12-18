@@ -37,12 +37,12 @@ Rectangle {
             model: [
                 {
                     key: "history",
-                    label: "History",
+                    label: qsTr("History"),
                     icon: "clock"
                 },
                 {
                     key: "tasks",
-                    label: "Tasks",
+                    label: qsTr("Tasks"),
                     icon: "list"
                 }
             ]

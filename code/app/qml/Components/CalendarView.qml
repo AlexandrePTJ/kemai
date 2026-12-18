@@ -27,8 +27,7 @@ Item {
         return new Date(y, m + 1, 0).getDate()
     }
     function _monthLabel(y, m) {
-        const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        return names[m] + " " + y
+        return Qt.locale().standaloneMonthName(m) + " " + y
     }
     function _prevMonth() {
         if (_viewMonth === 0) {
@@ -115,15 +114,18 @@ Item {
             Layout.topMargin: Theme.spacingSmall
 
             Repeater {
-                model: ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
+                // Sunday first
+                model: 7
                 delegate: Item {
-                    required property string modelData
+                    id: weekday
+
+                    required property int index
                     width: Math.floor(parent.width / 7)
                     height: 24
 
                     Text {
                         anchors.centerIn: parent
-                        text: parent.modelData
+                        text: Qt.locale().dayName(weekday.index, Locale.ShortFormat).slice(0, 2).toUpperCase()
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         font.bold: true

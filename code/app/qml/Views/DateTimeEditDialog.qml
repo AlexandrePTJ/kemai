@@ -11,7 +11,7 @@ import Kemai
 Popup {
     id: root
 
-    property string title: "Edit Time"
+    property string title: qsTr("Edit Time")
     property date initialDateTime: new Date()
     // Picks a day only (date custom fields): no time field, wheel or minute shortcuts
     property bool dateOnly: false
@@ -50,14 +50,14 @@ Popup {
     function _formatTime(h, mi) {
         if (_is24h)
             return _pad2(h) + ":" + _pad2(mi)
-        const period = h >= 12 ? "PM" : "AM"
+        const period = h >= 12 ? qsTr("PM") : qsTr("AM")
         let h12 = h % 12
         if (h12 === 0)
             h12 = 12
         return h12 + ":" + _pad2(mi) + " " + period
     }
     function _shortDateLabel(y, m, d) {
-        return new Date(y, m, d).toLocaleDateString(Qt.locale(), "ddd, MMM d")
+        return new Date(y, m, d).toLocaleDateString(Qt.locale(), qsTr("ddd, MMM d", "date format"))
     }
     function _setNow() {
         const now = new Date()
@@ -284,7 +284,7 @@ Popup {
                 }
 
                 SecondaryButton {
-                    text: root.dateOnly ? "Today" : "Now"
+                    text: root.dateOnly ? qsTr("Today") : qsTr("Now")
                     Layout.preferredHeight: 28
                     onClicked: root._setNow()
                 }
@@ -302,7 +302,7 @@ Popup {
             }
 
             SecondaryButton {
-                text: "Cancel"
+                text: qsTr("Cancel")
                 textSize: Theme.fontSizeSmall
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: 80
@@ -310,7 +310,7 @@ Popup {
             }
 
             PrimaryEditButton {
-                text: "Confirm"
+                text: qsTr("Confirm")
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: 80
                 onClicked: {

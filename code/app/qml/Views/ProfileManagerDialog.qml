@@ -174,7 +174,7 @@ Popup {
                 anchors.leftMargin: Theme.spacingLarge
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: "Manage Profiles"
+                text: qsTr("Manage Profiles")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeNormal
                 font.bold: true
@@ -323,11 +323,11 @@ Popup {
                     Layout.fillWidth: true
                     text: {
                         if (root._phase === "saved")
-                            return "“" + root._pendingName + "” saved"
+                            return qsTr("“%1” saved").arg(root._pendingName)
                         if (root._busy)
-                            return root._slow ? "Waiting for the system keychain…" : ""
+                            return root._slow ? qsTr("Waiting for the system keychain…") : ""
                         if (root._phase === "idle" && profileForm.hasChanges)
-                            return "Unsaved changes"
+                            return qsTr("Unsaved changes")
                         return ""
                     }
                     color: root._phase === "saved" ? Theme.colorAccentGreen : Theme.colorTextSecondary
@@ -338,7 +338,7 @@ Popup {
 
             DialogButton {
                 variant: "subtle"
-                text: "Close"
+                text: qsTr("Close")
 
                 onClicked: root.close()
             }
@@ -346,8 +346,8 @@ Popup {
             ProfileSaveButton {
                 text: {
                     if (root._phase === "failed")
-                        return profileForm.isEditing ? "Retry save" : "Retry add"
-                    return profileForm.isEditing ? "Save" : "Add"
+                        return profileForm.isEditing ? qsTr("Retry save") : qsTr("Retry add")
+                    return profileForm.isEditing ? qsTr("Save") : qsTr("Add")
                 }
                 busy: root._busy
                 spinning: root._spinning

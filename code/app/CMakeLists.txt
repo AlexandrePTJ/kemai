@@ -21,6 +21,7 @@ set(KEMAI_QML_FILES
         qml/Components/LucideIcons.js
         qml/Components/Highlight.js
         qml/Components/HistoryPeriods.js
+        qml/Components/Durations.js
         qml/Components/ProfileSaveErrors.js
         qml/Components/NotificationBanner.qml
         qml/Components/PrimaryEditButton.qml
@@ -124,9 +125,14 @@ qt_add_qml_module(${PROJECT_NAME}
         SOURCES ${KEMAI_QML_SOURCES}
 )
 
-# qt_add_translations(${PROJECT_NAME}
-#         TS_FILE_DIR translations
-# )
+# Translations, embedded in /i18n. The source texts are English; Kemai_en.ts holds only their plural forms and is always
+# loaded. After changing a text: cmake --build --preset <preset> --target update_translations
+qt_add_translations(${PROJECT_NAME}
+        TS_FILES translations/Kemai_fr.ts
+        PLURALS_TS_FILE translations/Kemai_en.ts
+        RESOURCE_PREFIX /i18n
+        LUPDATE_OPTIONS -no-obsolete -locations none
+)
 
 qt_add_resources(
         ${PROJECT_NAME} "assets"
