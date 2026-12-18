@@ -37,6 +37,8 @@ namespace kemai
         Q_PROPERTY(bool legacyImportOffer READ legacyImportOffer WRITE setLegacyImportOffer NOTIFY legacyImportOfferChanged)
         // History (history-period): the period the history shows, "week" (default), "month" or "last30"
         Q_PROPERTY(QString historyPeriod READ historyPeriod WRITE setHistoryPeriod NOTIFY historyPeriodChanged)
+        // Language (ui-translations): "system" (default) or a language code, kept even if this Kemai does not have it
+        Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
 
     public:
         explicit AppPreferences(QObject *parent = nullptr);
@@ -75,6 +77,8 @@ namespace kemai
         // An unknown stored value reads as "week"
         QString historyPeriod() const;
         void    setHistoryPeriod(const QString &period);
+        QString language() const;
+        void    setLanguage(const QString &language);
 
     signals:
         // A preference was written: the owner saves the settings
@@ -89,6 +93,7 @@ namespace kemai
         void lastUpdateCheckChanged();
         void legacyImportOfferChanged();
         void historyPeriodChanged();
+        void languageChanged();
 
     protected:
         QJsonValue value(const QString &key, const QJsonValue &defaultValue) const;

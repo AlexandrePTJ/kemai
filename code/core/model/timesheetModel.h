@@ -17,9 +17,10 @@ namespace kemai
     {
         Q_OBJECT
 
-        Q_PROPERTY(QString todayDuration READ todayDuration NOTIFY aggregatesChanged)
-        Q_PROPERTY(QString weekDuration READ weekDuration NOTIFY aggregatesChanged)
-        Q_PROPERTY(QString dateLabel READ dateLabel NOTIFY aggregatesChanged)
+        // Totals in whole minutes, and the start of the current local day; worded by the UI
+        Q_PROPERTY(int todayMinutes READ todayMinutes NOTIFY aggregatesChanged)
+        Q_PROPERTY(int weekMinutes READ weekMinutes NOTIFY aggregatesChanged)
+        Q_PROPERTY(QDateTime today READ today NOTIFY aggregatesChanged)
         // Shown rows (after the filter) and all listed entries
         Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
         Q_PROPERTY(int totalCount READ totalCount NOTIFY countChanged)
@@ -35,7 +36,6 @@ namespace kemai
             ActivityName,
             Description,
             Duration,
-            TimeRange,
             ActivityId,
             ProjectId,
             TimesheetId,
@@ -75,9 +75,9 @@ namespace kemai
         QString filterText() const;
         void    setFilterText(const QString &text);
 
-        QString todayDuration() const;
-        QString weekDuration() const;
-        QString dateLabel() const;
+        int       todayMinutes() const;
+        int       weekMinutes() const;
+        QDateTime today() const;
 
     signals:
         void aggregatesChanged();
@@ -97,9 +97,9 @@ namespace kemai
         QList<int>      m_shown;
         QString         m_filterText;
         bool            m_hasBeforePeriod = false;
-        QString         m_todayDuration;
-        QString         m_weekDuration;
-        QString         m_dateLabel;
+        int             m_todayMinutes    = 0;
+        int             m_weekMinutes     = 0;
+        QDate           m_today;
     };
 
 } // namespace kemai

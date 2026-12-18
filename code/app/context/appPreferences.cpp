@@ -7,6 +7,7 @@
 
 // Project headers
 #include <misc/historyPeriods.h>
+#include <misc/uiLanguage.h>
 
 namespace kemai
 {
@@ -152,6 +153,19 @@ namespace kemai
         if (setValue("historyPeriod", HistoryPeriods::keyOf(HistoryPeriods::fromKey(period))))
         {
             emit historyPeriodChanged();
+        }
+    }
+
+    QString AppPreferences::language() const
+    {
+        return value("language", QString(UiLanguage::System)).toString();
+    }
+
+    void AppPreferences::setLanguage(const QString &language)
+    {
+        if (setValue("language", language))
+        {
+            emit languageChanged();
         }
     }
 

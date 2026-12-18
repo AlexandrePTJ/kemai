@@ -34,6 +34,8 @@ namespace kemai
         setRules(m_sessionContext->customFieldRules());
         setColorChoices(m_sessionContext->colorChoices());
         setKnownCodes(m_sessionContext->knownCodes());
+        // Nor does the language of the interface stay the same
+        setLocale(QLocale());
 
         QMap<QString, QString> stored;
         for (auto it = values.cbegin(); it != values.cend(); ++it)

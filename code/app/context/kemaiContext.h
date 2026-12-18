@@ -17,6 +17,7 @@
 #include <client/kimaiClient.h>
 #include <context/appPreferences.h>
 #include <context/sessionContext.h>
+#include <context/translations.h>
 #include <storage/appSettingsStore.h>
 
 namespace kemai
@@ -35,6 +36,7 @@ namespace kemai
         Q_PROPERTY(QString windowTitle READ windowTitle CONSTANT)
         // Settings dialog: the preferences, and false when the settings file could not be read (changes kept for this session only)
         Q_PROPERTY(kemai::AppPreferences *preferences READ preferences CONSTANT)
+        Q_PROPERTY(kemai::Translations *translations READ translations CONSTANT)
         Q_PROPERTY(bool settingsPersistent READ settingsPersistent CONSTANT)
         // Certificate the last login refused ({host, subject, issuer, selfSigned, validFrom, validUntil, sha256, replacesTrusted,
         // previousSha256, rejection: "none" | "expired" | "notyetvalid" | "hostname" | "revoked" | "other"}), empty otherwise
@@ -52,6 +54,7 @@ namespace kemai
         bool             autoLoginPending() const;
         QString          windowTitle() const;
         AppPreferences  *preferences() const;
+        Translations    *translations() const;
         bool             settingsPersistent() const;
         QVariantMap      refusedCertificate() const;
         QVariantList     trustedCertificates() const;
@@ -91,6 +94,7 @@ namespace kemai
         std::unique_ptr<AppSettingsStore> m_settingsStore;
         std::unique_ptr<AppSettings>      m_pendingSettings;
         std::unique_ptr<AppPreferences>   m_preferences;
+        std::unique_ptr<Translations>     m_translations;
         bool                              m_settingsPersistent = true;
         std::optional<CertificateInfo>    m_refusedCertificate;
         // Credentials of the last login, to retry it once a certificate is trusted

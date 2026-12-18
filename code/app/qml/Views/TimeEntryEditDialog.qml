@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 pragma ComponentBehavior: Bound
 
+import "../Components/Durations.js" as Durations
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -230,7 +231,7 @@ Popup {
 
     function _formatDuration(from, to) {
         const minutes = Math.max(0, Math.floor((to.getTime() - from.getTime()) / 60000))
-        return Math.floor(minutes / 60) + "h " + root._pad2(minutes % 60) + "m"
+        return Durations.clock(minutes)
     }
 
     function _formatTime(d) {
@@ -244,21 +245,21 @@ Popup {
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
         const diffDays = Math.round((today.getTime() - day.getTime()) / 86400000)
         if (diffDays === 0)
-            return "Today"
+            return qsTr("Today")
         if (diffDays === 1)
-            return "Yesterday"
+            return qsTr("Yesterday")
         return ""
     }
 
     function _dateLabel(d) {
         const word = root._dayWord(d)
-        const date = d.toLocaleDateString(Qt.locale(), "ddd d MMM")
-        return word !== "" ? word + ", " + date : date
+        const date = d.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM", "date format"))
+        return word !== "" ? qsTr("%1, %2", "day word, date").arg(word).arg(date) : date
     }
 
     function _shortPoint(d) {
         const word = root._dayWord(d)
-        return (word !== "" ? word : d.toLocaleDateString(Qt.locale(), "ddd d MMM")) + " " + root._formatTime(d)
+        return (word !== "" ? word : d.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM", "date format"))) + " " + root._formatTime(d)
     }
 
     function _save() {
@@ -318,44 +319,44 @@ Popup {
 
     function _errorTitle(error) {
         if (error.op === "custom")
-            return (error.started ? "Timer started — " : "Entry saved — ") + error.count + (error.count === 1 ? " value not saved" : " values not saved")
-        const prefix = error.op === "delete" ? "Couldn't delete" : error.op === "start" ? "Couldn't start" : "Couldn't save"
+            return error.started ? qsTr("Timer started — %n values not saved", "", error.count) : qsTr("Entry saved — %n values not saved", "", error.count)
+        const prefix = error.op === "delete" ? qsTr("Couldn't delete") : error.op === "start" ? qsTr("Couldn't start") : qsTr("Couldn't save")
         switch (error.kind) {
         case SessionController.NoNetwork:
-            return prefix + " — no connection"
+            return prefix + " — " + qsTr("no connection")
         case SessionController.Forbidden:
-            return prefix + " — permission refused"
+            return prefix + " — " + qsTr("permission refused")
         case SessionController.NotFound:
-            return prefix + " — entry no longer exists"
+            return prefix + " — " + qsTr("entry no longer exists")
         case SessionController.ServerError:
-            return prefix + " — server error"
+            return prefix + " — " + qsTr("server error")
         case SessionController.InvalidResponse:
-            return prefix + " — unexpected response"
+            return prefix + " — " + qsTr("unexpected response")
         default:
-            return prefix + " — Kimai refused the change"
+            return prefix + " — " + qsTr("Kimai refused the change")
         }
     }
 
     function _errorDetail(error) {
         if (error.op === "custom") {
-            const reason = error.kind === SessionController.NoNetwork ? "no connection" : error.kind === SessionController.Forbidden ? "permission refused" : error.kind === SessionController.ServerError ? "server error" : "Kimai refused it"
-            return "Couldn't save — " + reason + ". " + (root.running ? "The timer is running; retry" : "Retry") + " to write the marked fields."
+            const reason = error.kind === SessionController.NoNetwork ? qsTr("no connection") : error.kind === SessionController.Forbidden ? qsTr("permission refused") : error.kind === SessionController.ServerError ? qsTr("server error") : qsTr("Kimai refused it")
+            return (root.running ? qsTr("Couldn't save — %1. The timer is running; retry to write the marked fields.") : qsTr("Couldn't save — %1. Retry to write the marked fields.")).arg(reason)
         }
         if (error.op === "start" && error.kind === SessionController.NoNetwork)
-            return "No timer started. Your values are kept; check the network, then retry."
+            return qsTr("No timer started. Your values are kept; check the network, then retry.")
         switch (error.kind) {
         case SessionController.NoNetwork:
-            return "Your changes are kept. Check the network, then retry."
+            return qsTr("Your changes are kept. Check the network, then retry.")
         case SessionController.Forbidden:
-            return "Your Kimai account isn't allowed to " + (error.op === "delete" ? "delete" : "edit") + " this entry. Cancel to discard."
+            return error.op === "delete" ? qsTr("Your Kimai account isn't allowed to delete this entry. Cancel to discard.") : qsTr("Your Kimai account isn't allowed to edit this entry. Cancel to discard.")
         case SessionController.NotFound:
-            return "It was deleted on the server. Cancel to refresh the list."
+            return qsTr("It was deleted on the server. Cancel to refresh the list.")
         case SessionController.ServerError:
-            return "Kimai returned an error. Your changes are kept; retry in a moment."
+            return qsTr("Kimai returned an error. Your changes are kept; retry in a moment.")
         case SessionController.InvalidResponse:
-            return "Kimai answered in a way Kemai doesn’t understand. Your changes are kept."
+            return qsTr("Kimai answered in a way Kemai doesn’t understand. Your changes are kept.")
         default:
-            return error.detail !== "" ? error.detail : "Your changes are kept."
+            return error.detail !== "" ? error.detail : qsTr("Your changes are kept.")
         }
     }
 
@@ -562,7 +563,7 @@ Popup {
             }
 
             Text {
-                text: "modified"
+                text: qsTr("modified")
                 color: Theme.colorAccentGreen
                 font.pixelSize: Theme.fontSizeTiny
                 font.weight: Font.Medium
@@ -633,14 +634,19 @@ Popup {
 
                     Text {
                         Layout.fillWidth: true
-                        text: chip.which + " · " + (chip.mode === "now" ? "while running" : root._dateLabel(chip.value))
+                        // Two lengths separated by U+009C: Text shows "Start · Today" when the date does not fit
+                        text: {
+                            const label = chip.which + " · " + (chip.mode === "now" ? qsTr("while running") : root._dateLabel(chip.value))
+                            const word = chip.mode === "now" ? "" : root._dayWord(chip.value)
+                            return word !== "" ? label + "\u009C" + chip.which + " · " + word : label
+                        }
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         elide: Text.ElideRight
                     }
 
                     Text {
-                        text: chip.mode === "now" ? "now" : root._formatTime(chip.value)
+                        text: chip.mode === "now" ? qsTr("now") : root._formatTime(chip.value)
                         color: chip.mode === "error" ? Theme.colorAccentRed : chip.mode === "now" ? Theme.colorAccentGreen : chip.mode === "locked" ? Theme.colorTextSecondary : Theme.colorTextPrimary
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
@@ -684,7 +690,7 @@ Popup {
                     }
 
                     Text {
-                        text: root._newEntry ? "Start timer" : "Edit time entry"
+                        text: root._newEntry ? qsTr("Start timer") : qsTr("Edit time entry")
                         color: Theme.colorTextPrimary
                         font.pixelSize: Theme.fontSizeNormal
                         font.weight: Font.DemiBold
@@ -692,7 +698,7 @@ Popup {
 
                     Text {
                         visible: root._newEntry
-                        text: "starts now"
+                        text: qsTr("starts now")
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeSmall
                     }
@@ -717,7 +723,7 @@ Popup {
                             }
 
                             Text {
-                                text: "RUNNING"
+                                text: qsTr("RUNNING")
                                 color: Theme.colorTextOnAccent
                                 font.pixelSize: Theme.fontSizeTiny
                                 font.weight: Font.DemiBold
@@ -853,7 +859,7 @@ Popup {
                             spacing: 6
 
                             FieldLabel {
-                                text: "Project — Activity"
+                                text: qsTr("Project — Activity")
                                 changed: root._projectChanged
                             }
 
@@ -881,7 +887,7 @@ Popup {
                             enabled: root._taskId === 0
 
                             FieldLabel {
-                                text: "Description"
+                                text: qsTr("Description")
                                 changed: root._descriptionChanged
                             }
 
@@ -924,7 +930,7 @@ Popup {
                                         visible: descriptionEdit.text === ""
                                         x: descriptionEdit.leftPadding
                                         y: descriptionEdit.topPadding
-                                        text: "No description"
+                                        text: qsTr("No description")
                                         color: Theme.colorTextDim
                                         font.pixelSize: Theme.fontSizeMedium
                                     }
@@ -939,7 +945,7 @@ Popup {
                             spacing: 6
 
                             FieldLabel {
-                                text: "Time"
+                                text: qsTr("Time")
                                 changed: root._timeChanged
                             }
 
@@ -949,14 +955,14 @@ Popup {
 
                                 TimeChip {
                                     id: startChip
-                                    which: "Start"
+                                    which: qsTr("Start", "start time")
                                     value: root._begin
                                     mode: root._punch ? "locked" : "normal"
                                     onPickRequested: {
                                         picker.customRow = -1
                                         picker.dateOnly = false
                                         picker.editEnd = false
-                                        picker.title = "Edit Start Time"
+                                        picker.title = qsTr("Edit Start Time")
                                         picker.initialDateTime = root._begin
                                         picker.open()
                                     }
@@ -969,14 +975,14 @@ Popup {
 
                                 TimeChip {
                                     id: endChip
-                                    which: "End"
+                                    which: qsTr("End", "end time")
                                     value: root._end
                                     mode: root.running ? "now" : (root._punch ? "locked" : (root._rangeValid ? "normal" : "error"))
                                     onPickRequested: {
                                         picker.customRow = -1
                                         picker.dateOnly = false
                                         picker.editEnd = true
-                                        picker.title = "Edit End Time"
+                                        picker.title = qsTr("Edit End Time")
                                         picker.initialDateTime = root._end
                                         picker.open()
                                     }
@@ -988,7 +994,7 @@ Popup {
 
                                     Text {
                                         Layout.alignment: Qt.AlignRight
-                                        text: "Duration"
+                                        text: qsTr("Duration")
                                         color: Theme.colorTextSecondary
                                         font.pixelSize: Theme.fontSizeXSmall
                                     }
@@ -1016,7 +1022,7 @@ Popup {
                                 }
 
                                 Text {
-                                    text: !root._rangeValid ? "End must be after start (" + root._shortPoint(root._begin) + ")." : root._punch ? "Punch mode: start and end are managed by Kimai." : "End is set when you stop the timer."
+                                    text: !root._rangeValid ? qsTr("End must be after start (%1).").arg(root._shortPoint(root._begin)) : root._punch ? qsTr("Punch mode: start and end are managed by Kimai.") : qsTr("End is set when you stop the timer.")
                                     color: root._rangeValid ? Theme.colorTextSecondary : Theme.colorAccentRed
                                     font.pixelSize: Theme.fontSizeSmall
                                 }
@@ -1030,7 +1036,7 @@ Popup {
                             spacing: 6
 
                             FieldLabel {
-                                text: "Tags"
+                                text: qsTr("Tags")
                                 changed: root._tagsChanged
                             }
 
@@ -1054,7 +1060,7 @@ Popup {
                                 const current = customForm.dateTimeAt(row)
                                 picker.customRow = row
                                 picker.dateOnly = dateOnly
-                                picker.title = dateOnly ? "Pick a date" : "Pick date and time"
+                                picker.title = dateOnly ? qsTr("Pick a date") : qsTr("Pick date and time")
                                 picker.initialDateTime = isNaN(current.getTime()) ? new Date() : current
                                 picker.open()
                             }
@@ -1143,7 +1149,7 @@ Popup {
                             }
 
                             Text {
-                                text: "Delete entry"
+                                text: qsTr("Delete entry")
                                 color: deleteButton.hovered || deleteButton.visualFocus ? Theme.colorAccentRed : Theme.colorTextSecondary
                                 font.pixelSize: Theme.fontSizeSmall
                             }
@@ -1169,7 +1175,7 @@ Popup {
                         }
 
                         Text {
-                            text: customForm.invalidCount > 0 ? customForm.invalidCount + (customForm.invalidCount === 1 ? " value to fix" : " values to fix") : customForm.missingCount + (customForm.missingCount === 1 ? " field to fill" : " fields to fill")
+                            text: customForm.invalidCount > 0 ? qsTr("%n values to fix", "", customForm.invalidCount) : qsTr("%n fields to fill", "", customForm.missingCount)
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -1188,14 +1194,14 @@ Popup {
                         }
 
                         Text {
-                            text: "Unsaved changes"
+                            text: qsTr("Unsaved changes")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
                     }
 
                     DialogButton {
-                        text: "Cancel"
+                        text: qsTr("Cancel")
                         enabled: !root._busy
                         onClicked: root._cancel()
                     }
@@ -1204,7 +1210,7 @@ Popup {
                         visible: !root._newEntry
                         Layout.minimumWidth: 92
                         variant: "primary"
-                        text: root._phase === "saving" && root._spinnerShown ? "Saving…" : root._partial || (root._error && root._error.op === "save") ? "Retry" : "Save"
+                        text: root._phase === "saving" && root._spinnerShown ? qsTr("Saving…") : root._partial || (root._error && root._error.op === "save") ? qsTr("Retry") : qsTr("Save")
                         busy: root._phase === "saving"
                         spinning: root._spinnerShown
                         enabled: root._canSave || root._busy
@@ -1216,7 +1222,7 @@ Popup {
                         Layout.minimumWidth: 96
                         variant: "primary"
                         iconName: "play"
-                        text: root._phase === "starting" && root._spinnerShown ? "Starting…" : "Start"
+                        text: root._phase === "starting" && root._spinnerShown ? qsTr("Starting…") : qsTr("Start")
                         busy: root._phase === "starting"
                         spinning: root._spinnerShown
                         enabled: root._canStart || root._busy
@@ -1259,7 +1265,7 @@ Popup {
                         spacing: 2
 
                         Text {
-                            text: "Delete this entry?"
+                            text: qsTr("Delete this entry?")
                             color: Theme.colorTextPrimary
                             font.pixelSize: Theme.fontSizeMedium
                             font.weight: Font.DemiBold
@@ -1267,7 +1273,7 @@ Popup {
 
                         Text {
                             Layout.fillWidth: true
-                            text: (root.running ? "The timer will stop. " : root._origDuration + " on " + root._origProjectName + ". ") + "This can't be undone."
+                            text: root.running ? qsTr("The timer will stop. This can't be undone.") : qsTr("%1 on %2. This can't be undone.", "duration, project").arg(root._origDuration).arg(root._origProjectName)
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                             elide: Text.ElideRight
@@ -1276,14 +1282,14 @@ Popup {
 
                     DialogButton {
                         id: keepButton
-                        text: "Keep entry"
+                        text: qsTr("Keep entry")
                         enabled: !root._busy
                         onClicked: root._phase = "idle"
                     }
 
                     DialogButton {
                         variant: "danger"
-                        text: root._phase === "deleting" && root._spinnerShown ? "Deleting…" : "Delete"
+                        text: root._phase === "deleting" && root._spinnerShown ? qsTr("Deleting…") : qsTr("Delete")
                         busy: root._phase === "deleting"
                         spinning: root._spinnerShown
                         enabled: root._phase === "confirmDelete"

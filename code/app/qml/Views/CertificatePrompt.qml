@@ -30,23 +30,23 @@ Popup {
     }
 
     function _date(value) {
-        return value !== undefined ? Qt.formatDate(value, Locale.LongFormat) : ""
+        return value !== undefined ? value.toLocaleDateString(Qt.locale(), qsTr("dddd, MMMM d, yyyy", "date format")) : ""
     }
 
     // Plain-language reason of a refused certificate, key part in bold
     readonly property string _reason: {
-        const bold = text => "<font color=\"" + Theme.colorTextPrimary + "\"><b>" + text + "</b></font>"
+        const emphasize = text => text.replace("<b>", "<font color=\"" + Theme.colorTextPrimary + "\"><b>").replace("</b>", "</b></font>")
         switch (root.certificate.rejection) {
         case "expired":
-            return "Its certificate " + bold("expired on " + root._date(root.certificate.validUntil)) + ". The server's administrator needs to renew it."
+            return emphasize(qsTr("Its certificate <b>expired on %1</b>. The server's administrator needs to renew it.")).arg(root._date(root.certificate.validUntil))
         case "notyetvalid":
-            return "Its certificate " + bold("isn't valid until " + root._date(root.certificate.validFrom)) + ". Check this computer's date and time, or ask the administrator."
+            return emphasize(qsTr("Its certificate <b>isn't valid until %1</b>. Check this computer's date and time, or ask the administrator.")).arg(root._date(root.certificate.validFrom))
         case "hostname":
-            return "Its certificate was " + bold("issued for another server") + " (" + root.certificate.subject + "). Check the host URL, or ask the administrator."
+            return emphasize(qsTr("Its certificate was <b>issued for another server</b> (%1). Check the host URL, or ask the administrator.")).arg(root.certificate.subject)
         case "revoked":
-            return "Its certificate " + bold("has been revoked") + " by its issuer. Ask the server's administrator."
+            return emphasize(qsTr("Its certificate <b>has been revoked</b> by its issuer. Ask the server's administrator."))
         default:
-            return "Its certificate " + bold("can't be verified") + ". Ask the server's administrator."
+            return emphasize(qsTr("Its certificate <b>can't be verified</b>. Ask the server's administrator."))
         }
     }
 
@@ -109,7 +109,7 @@ Popup {
 
                 Text {
                     Layout.fillWidth: true
-                    text: root._kind === "refused" ? "Can't connect securely to " + root._host : root._kind === "changed" ? "The certificate of " + root._host + " has changed" : "Do you trust " + root._host + "?"
+                    text: root._kind === "refused" ? qsTr("Can't connect securely to %1").arg(root._host) : root._kind === "changed" ? qsTr("The certificate of %1 has changed").arg(root._host) : qsTr("Do you trust %1?").arg(root._host)
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeLarge
                     font.weight: Font.DemiBold
@@ -119,7 +119,7 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     textFormat: Text.StyledText
-                    text: root._kind === "refused" ? root._reason : root._kind === "changed" ? "You trusted a different certificate for this server before. This happens when the certificate is renewed — but it can also mean someone is intercepting the connection." : "Its certificate isn't issued by an authority your system trusts. That's common for servers run at home or in a small company."
+                    text: root._kind === "refused" ? root._reason : root._kind === "changed" ? qsTr("You trusted a different certificate for this server before. This happens when the certificate is renewed — but it can also mean someone is intercepting the connection.") : qsTr("Its certificate isn't issued by an authority your system trusts. That's common for servers run at home or in a small company.")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeMedium
                     lineHeightMode: Text.FixedHeight
@@ -155,7 +155,7 @@ Popup {
                 FingerprintBlock {
                     visible: root._kind === "changed"
                     Layout.fillWidth: true
-                    label: "Previously trusted"
+                    label: qsTr("Previously trusted")
                     sha256: root.certificate.previousSha256 !== undefined ? root.certificate.previousSha256 : ""
                     superseded: true
                     copyable: false
@@ -164,7 +164,7 @@ Popup {
                 FingerprintBlock {
                     visible: root._kind !== "refused"
                     Layout.fillWidth: true
-                    label: root._kind === "changed" ? "New certificate" : "SHA-256 fingerprint"
+                    label: root._kind === "changed" ? qsTr("New certificate") : qsTr("SHA-256 fingerprint")
                     sha256: root.certificate.sha256 !== undefined ? root.certificate.sha256 : ""
                     highlighted: root._kind === "changed"
                 }
@@ -186,7 +186,7 @@ Popup {
                     Text {
                         Layout.fillWidth: true
                         textFormat: Text.StyledText
-                        text: (root._kind === "changed" ? "Only continue if the administrator confirms the new fingerprint, or the browser shows the same one. " : "Compare it with the fingerprint given by the server's administrator, or shown by your browser for this site. ") + "If you trust it, Kemai accepts <font color=\"" + Theme.colorTextPrimary + "\">this exact certificate, for this server only</font>, and asks again if it changes."
+                        text: (root._kind === "changed" ? qsTr("Only continue if the administrator confirms the new fingerprint, or the browser shows the same one.") : qsTr("Compare it with the fingerprint given by the server's administrator, or shown by your browser for this site.")) + " " + qsTr("If you trust it, Kemai accepts <font color=\"%1\">this exact certificate, for this server only</font>, and asks again if it changes.").arg(Theme.colorTextPrimary)
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeSmall
                         lineHeightMode: Text.FixedHeight
@@ -239,7 +239,7 @@ Popup {
                                 }
 
                                 Text {
-                                    text: "Certificate details"
+                                    text: qsTr("Certificate details")
                                     color: Theme.colorTextSecondary
                                     font.pixelSize: Theme.fontSizeSmall
                                 }
@@ -262,41 +262,41 @@ Popup {
                             rowSpacing: 6
 
                             DetailLabel {
-                                text: "Server"
+                                text: qsTr("Server")
                             }
                             DetailValue {
                                 text: root._host
                             }
 
                             DetailLabel {
-                                text: "Issued to"
+                                text: qsTr("Issued to")
                             }
                             DetailValue {
                                 faulty: root.certificate.rejection === "hostname"
-                                text: (root.certificate.subject !== undefined ? root.certificate.subject : "") + (faulty ? " · not this server" : "")
+                                text: (root.certificate.subject !== undefined ? root.certificate.subject : "") + (faulty ? " · " + qsTr("not this server") : "")
                             }
 
                             DetailLabel {
-                                text: "Issued by"
+                                text: qsTr("Issued by")
                             }
                             DetailValue {
-                                text: (root.certificate.issuer !== undefined ? root.certificate.issuer : "") + (root.certificate.selfSigned ? " (self-signed)" : "")
+                                text: (root.certificate.issuer !== undefined ? root.certificate.issuer : "") + (root.certificate.selfSigned ? " " + qsTr("(self-signed)") : "")
                             }
 
                             DetailLabel {
-                                text: "Valid from"
+                                text: qsTr("Valid from")
                             }
                             DetailValue {
                                 faulty: root.certificate.rejection === "notyetvalid"
-                                text: root._date(root.certificate.validFrom) + (faulty ? " · not yet valid" : "")
+                                text: root._date(root.certificate.validFrom) + (faulty ? " · " + qsTr("not yet valid") : "")
                             }
 
                             DetailLabel {
-                                text: "Valid until"
+                                text: qsTr("Valid until")
                             }
                             DetailValue {
                                 faulty: root.certificate.rejection === "expired"
-                                text: root._date(root.certificate.validUntil) + (faulty ? " · expired" : "")
+                                text: root._date(root.certificate.validUntil) + (faulty ? " · " + qsTr("expired") : "")
                             }
                         }
                     }
@@ -322,7 +322,7 @@ Popup {
             Text {
                 visible: root._kind === "refused"
                 Layout.fillWidth: true
-                text: "Kemai never connects with an invalid certificate."
+                text: qsTr("Kemai never connects with an invalid certificate.")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.Wrap
@@ -337,7 +337,7 @@ Popup {
                 id: cancelButton
                 Layout.minimumWidth: 90
                 variant: "primary"
-                text: root._kind === "refused" ? "Close" : "Cancel"
+                text: root._kind === "refused" ? qsTr("Close") : qsTr("Cancel")
                 onClicked: root.close()
                 Keys.onReturnPressed: root.close()
                 Keys.onEnterPressed: root.close()
@@ -348,7 +348,7 @@ Popup {
                 variant: "ghost"
                 tone: root._kind === "changed" ? "warning" : ""
                 iconName: "shield"
-                text: root._kind === "changed" ? "Trust new certificate" : "Trust and connect"
+                text: root._kind === "changed" ? qsTr("Trust new certificate") : qsTr("Trust and connect")
                 onClicked: {
                     root.close()
                     root.trustRequested()

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Alexandre Petitjean
 // SPDX-License-Identifier: MIT
+import "Durations.js" as Durations
 import QtQuick
 
 import Kemai
@@ -54,10 +55,7 @@ SystemTrayIcon {
 
     function _elapsed() {
         const minutes = Math.max(0, Math.floor((root._now - root.session.activeTimesheetBegin) / 60000))
-        if (minutes < 60)
-            return minutes + "m"
-        const rest = minutes % 60
-        return Math.floor(minutes / 60) + "h " + (rest < 10 ? "0" : "") + rest + "m"
+        return Durations.compact(minutes)
     }
 
     function _entry() {

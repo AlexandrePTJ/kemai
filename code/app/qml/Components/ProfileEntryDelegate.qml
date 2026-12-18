@@ -112,7 +112,7 @@ Item {
                     }
 
                     Text {
-                        text: "Saved"
+                        text: qsTr("Saved")
                         color: Theme.colorAccentGreen
                         font.pixelSize: Theme.fontSizeXSmall
                         font.weight: Font.Medium
@@ -159,7 +159,7 @@ Item {
             spacing: Theme.spacingSmall
 
             Text {
-                text: "Remove?"
+                text: qsTr("Remove?")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
             }
@@ -167,7 +167,7 @@ Item {
             PrimaryEditButton {
                 implicitWidth: 60
                 implicitHeight: 28
-                text: "Cancel"
+                text: qsTr("Cancel")
 
                 onClicked: root.isConfirming = false
             }
@@ -175,7 +175,7 @@ Item {
             PrimaryRedButton {
                 implicitWidth: 70
                 implicitHeight: 28
-                text: "Remove"
+                text: qsTr("Remove")
 
                 onClicked: root.deleteConfirmRequested(root.profileId)
             }

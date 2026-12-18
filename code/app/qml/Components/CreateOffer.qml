@@ -39,7 +39,7 @@ ColumnLayout {
         Layout.rightMargin: 10
         Layout.topMargin: 7
         Layout.bottomMargin: 6
-        text: "No project — activity matches “" + root.query.trim() + "”"
+        text: qsTr("No project — activity matches “%1”").arg(root.query.trim())
         color: Theme.colorTextSecondary
         font.pixelSize: Theme.fontSizeSmall
         elide: Text.ElideRight
@@ -58,13 +58,15 @@ ColumnLayout {
         model: [
             {
                 kind: "activity",
-                title: "New activity",
-                hint: "Inside a project you choose, or global"
+                title: qsTr("New activity %1"),
+                badge: qsTr("activity"),
+                hint: qsTr("Inside a project you choose, or global")
             },
             {
                 kind: "project",
-                title: "New project",
-                hint: "Under a customer, with an activity to track"
+                title: qsTr("New project %1"),
+                badge: qsTr("project"),
+                hint: qsTr("Under a customer, with an activity to track")
             }
         ]
 
@@ -128,7 +130,7 @@ ColumnLayout {
                     Text {
                         Layout.fillWidth: true
                         textFormat: Text.StyledText
-                        text: offer.modelData.title + " <b>“" + root._escaped(root.query.trim()) + "”</b>"
+                        text: offer.modelData.title.arg("<b>“" + root._escaped(root.query.trim()) + "”</b>")
                         color: Theme.colorTextPrimary
                         font.pixelSize: Theme.fontSizeMedium
                         elide: Text.ElideRight
@@ -154,7 +156,7 @@ ColumnLayout {
                     Text {
                         id: badgeText
                         anchors.centerIn: parent
-                        text: offer.modelData.kind.toUpperCase()
+                        text: offer.modelData.badge.toUpperCase()
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeTiny
                         font.weight: Font.DemiBold

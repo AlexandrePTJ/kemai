@@ -44,21 +44,21 @@ Page {
     function _loginMessage(kind, detail) {
         switch (kind) {
         case SessionController.AuthFailed:
-            return "Kimai refused the API token. Check it in your Kimai profile, under API access."
+            return qsTr("Kimai refused the API token. Check it in your Kimai profile, under API access.")
         case SessionController.NoNetwork:
-            return "Can't reach this address. Check the host and your connection."
+            return qsTr("Can't reach this address. Check the host and your connection.")
         case SessionController.NotFound:
-            return "No Kimai API at this address. Check the host, e.g. https://kimai.example.com."
+            return qsTr("No Kimai API at this address. Check the host, e.g. https://kimai.example.com.")
         case SessionController.HttpsRedirect:
-            return "This server only answers over https: with http, Kemai could read but not save anything. " + "<a href=\"https\"><font color=\"" + Theme.colorAccentGreen + "\"><b>Use " + detail + "</b></font></a>"
+            return qsTr("This server only answers over https: with http, Kemai could read but not save anything.") + " <a href=\"https\"><font color=\"" + Theme.colorAccentGreen + "\"><b>" + qsTr("Use %1").arg(detail) + "</b></font></a>"
         case SessionController.Forbidden:
-            return "This Kimai account isn't allowed to use the API."
+            return qsTr("This Kimai account isn't allowed to use the API.")
         case SessionController.ServerError:
-            return "The Kimai server returned an error. Try again in a moment."
+            return qsTr("The Kimai server returned an error. Try again in a moment.")
         case SessionController.InvalidResponse:
-            return "The server answered, but not like Kimai. Check the host."
+            return qsTr("The server answered, but not like Kimai. Check the host.")
         default:
-            return detail !== "" ? "Couldn't connect: " + detail : "Couldn't connect."
+            return detail !== "" ? qsTr("Couldn't connect: %1").arg(detail) : qsTr("Couldn't connect.")
         }
     }
 
@@ -79,7 +79,7 @@ Page {
                 return
             }
             root._httpsHost = kind === SessionController.HttpsRedirect ? detail : ""
-            root.loginError = root._loginMessage(kind, detail) + " <a href=\"log\"><font color=\"" + Theme.colorAccentGreen + "\">Show log</font></a>"
+            root.loginError = root._loginMessage(kind, detail) + " <a href=\"log\"><font color=\"" + Theme.colorAccentGreen + "\">" + qsTr("Show log") + "</font></a>"
         }
     }
 
@@ -146,14 +146,14 @@ Page {
                 spacing: 2
 
                 Text {
-                    text: "Kemai"
+                    text: "Kemai" // notr
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeXLarge
                     font.bold: true
                 }
 
                 Text {
-                    text: "Kimai desktop client"
+                    text: qsTr("Kimai desktop client")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                 }
@@ -176,7 +176,7 @@ Page {
 
                 ToolTip.visible: moreButton.hovered && !loginMenu.opened
                 ToolTip.delay: 500
-                ToolTip.text: "More"
+                ToolTip.text: qsTr("More")
 
                 HoverHandler {
                     cursorShape: Qt.PointingHandCursor
@@ -226,7 +226,7 @@ Page {
                             objectName: "loginSettingsEntry"
                             visible: root.settingsAvailable
                             iconName: "settings"
-                            text: "Settings…"
+                            text: qsTr("Settings…")
                             onClicked: {
                                 loginMenu.close()
                                 root.settingsRequested()
@@ -237,7 +237,7 @@ Page {
                             id: logJournalEntry
                             objectName: "loginLogJournalEntry"
                             iconName: "list"
-                            text: "Log journal…"
+                            text: qsTr("Log journal…")
                             onClicked: {
                                 loginMenu.close()
                                 root.logJournalRequested()
@@ -248,7 +248,7 @@ Page {
                             objectName: "loginCheckUpdatesEntry"
                             visible: root.updates.enabled && !root.updates.devBuild
                             iconName: "refresh-cw"
-                            text: "Check for updates"
+                            text: qsTr("Check for updates")
                             onClicked: {
                                 loginMenu.close()
                                 root.updates.checkNow(UpdateNotifier.Menu)
@@ -258,7 +258,7 @@ Page {
                         MenuEntry {
                             objectName: "loginAboutEntry"
                             iconName: "info"
-                            text: "About Kemai"
+                            text: qsTr("About Kemai")
                             onClicked: {
                                 loginMenu.close()
                                 root.aboutRequested()
@@ -296,7 +296,7 @@ Page {
                 Text {
                     id: logoutNotice
                     Layout.fillWidth: true
-                    text: "<b><font color='" + Theme.colorTextPrimary + "'>Logged out of " + root.kemaiContext.lastAccountName.replace(/&/g, "&amp;").replace(/</g, "&lt;") + ".</font></b> Auto-login is off, so Kemai won't connect by itself next time."
+                    text: "<b><font color='" + Theme.colorTextPrimary + "'>" + qsTr("Logged out of %1.").arg(root.kemaiContext.lastAccountName.replace(/&/g, "&amp;").replace(/</g, "&lt;")) + "</font></b> " + qsTr("Auto-login is off, so Kemai won't connect by itself next time.")
                     textFormat: Text.StyledText
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
@@ -314,7 +314,7 @@ Page {
                 Layout.fillWidth: true
 
                 Text {
-                    text: "PROFILE"
+                    text: qsTr("PROFILE")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeXSmall
                 }
@@ -329,7 +329,7 @@ Page {
                     onClicked: profileManagerDialog.open()
 
                     contentItem: Text {
-                        text: "Manage profiles..."
+                        text: qsTr("Manage profiles...")
                         color: Theme.colorAccentGreen
                         font.pixelSize: Theme.fontSizeSmall
                     }
@@ -382,7 +382,7 @@ Page {
                 }
 
                 Text {
-                    text: "CONNECTION DETAILS"
+                    text: qsTr("CONNECTION DETAILS")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeXSmall
                 }
@@ -400,7 +400,7 @@ Page {
                 spacing: Theme.spacingSmall
 
                 Text {
-                    text: "HOST URL"
+                    text: qsTr("HOST URL")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeXSmall
                 }
@@ -417,7 +417,7 @@ Page {
                 spacing: Theme.spacingSmall
 
                 Text {
-                    text: "API TOKEN"
+                    text: qsTr("API TOKEN")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeXSmall
                 }
@@ -452,7 +452,7 @@ Page {
 
             CheckBox {
                 id: autoLoginCheckBox
-                text: "Auto-login"
+                text: qsTr("Auto-login")
             }
         }
 
@@ -509,7 +509,7 @@ Page {
             }
 
             contentItem: Text {
-                text: "Connect"
+                text: qsTr("Connect")
                 color: Theme.colorTextPrimary
                 font: connectButton.font
                 horizontalAlignment: Text.AlignHCenter
@@ -529,7 +529,7 @@ Page {
         // -- Footer
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "Credentials are stored locally on this device."
+            text: qsTr("Credentials are stored locally on this device.")
             color: Theme.colorTextSecondary
             font.pixelSize: Theme.fontSizeXSmall
         }

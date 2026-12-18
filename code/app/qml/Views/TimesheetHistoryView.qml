@@ -80,8 +80,8 @@ Item {
             Layout.leftMargin: 16
             Layout.rightMargin: 12
             narrow: root._narrow
-            todayDuration: root._entries.todayDuration
-            weekDuration: root._entries.weekDuration
+            todayMinutes: root._entries.todayMinutes
+            weekMinutes: root._entries.weekMinutes
             refreshing: root.sessionContext.refreshing
             onRefreshClicked: root.sessionContext.refresh()
             statsVisible: !root.tasksShown
@@ -102,7 +102,7 @@ Item {
                 Text {
                     // Only with room to spare: at the default width the filter needs it
                     visible: !root.tasksShown && root.width >= 880 && root._filter === "" && !root._changingPeriod && root.sessionContext.historyLoad === SessionController.Ready
-                    text: "· " + root._entries.totalCount + (root._entries.totalCount === 1 ? " entry" : " entries")
+                    text: "· " + qsTr("%n entries", "", root._entries.totalCount)
                     color: Theme.colorTextDim
                     font.pixelSize: Theme.fontSizeSmall
                     font.features: Theme.fontFeaturesTabular
@@ -117,8 +117,8 @@ Item {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 120
                     Layout.maximumWidth: root._narrow ? Number.POSITIVE_INFINITY : 200
-                    placeholder: "Filter entries"
-                    matchText: root._filter !== "" ? root._entries.count + " of " + root._entries.totalCount : ""
+                    placeholder: qsTr("Filter entries")
+                    matchText: root._filter !== "" ? qsTr("%1 of %2").arg(root._entries.count).arg(root._entries.totalCount) : ""
                     text: root._entries.filterText
                     onTextChanged: root._entries.filterText = text
                     onDismissed: root._filterOpen = false
@@ -135,7 +135,7 @@ Item {
 
                     ToolTip.visible: filterButton.hovered
                     ToolTip.delay: 500
-                    ToolTip.text: "Filter entries"
+                    ToolTip.text: qsTr("Filter entries")
 
                     HoverHandler {
                         cursorShape: Qt.PointingHandCursor
@@ -172,7 +172,7 @@ Item {
 
                     ToolTip.visible: tasksRefresh.hovered
                     ToolTip.delay: 500
-                    ToolTip.text: "Reload tasks"
+                    ToolTip.text: qsTr("Reload tasks")
 
                     HoverHandler {
                         cursorShape: Qt.PointingHandCursor
@@ -260,7 +260,7 @@ Item {
                         anchors.leftMargin: 16
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 6
-                        text: (sectionHeader.section === "before" ? "Running · started before this period" : "In this period").toUpperCase()
+                        text: (sectionHeader.section === "before" ? qsTr("Running · started before this period") : qsTr("In this period")).toUpperCase()
                         color: Theme.colorTextLabel
                         font.pixelSize: Theme.fontSizeTiny
                         font.weight: Font.DemiBold
@@ -272,6 +272,7 @@ Item {
                     id: entryDelegate
 
                     highlight: root._filter
+                    today: root._entries.today
                     onStartRequested: (activityId, projectId) => root.startEntry(activityId, projectId, entryDelegate)
                     onEditRequested: editDialog.openFor(entryDelegate)
                 }
@@ -354,7 +355,7 @@ Item {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "Nothing tracked " + HistoryPeriods.phrase(root._periodKey) + " yet"
+                    text: HistoryPeriods.nothingTracked(root._periodKey)
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeNormal
                     font.weight: Font.DemiBold
@@ -364,7 +365,7 @@ Item {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "No entries between " + root._shownRange.first.toLocaleDateString(Qt.locale(), "MMM d") + " and " + root._shownRange.last.toLocaleDateString(Qt.locale(), "MMM d") + ". Start a timer above, or look further back."
+                    text: qsTr("No entries between %1 and %2. Start a timer above, or look further back.").arg(HistoryPeriods.day(root._shownRange.first, Qt.locale())).arg(HistoryPeriods.day(root._shownRange.last, Qt.locale()))
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                 }
@@ -374,7 +375,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 6
                     variant: "subtle"
-                    text: "Show last 30 days"
+                    text: qsTr("Show last 30 days")
                     onClicked: root.choosePeriod("last30")
                 }
             }
@@ -397,7 +398,7 @@ Item {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "No entries match “" + root._filter + "”"
+                    text: qsTr("No entries match “%1”").arg(root._filter)
                     textFormat: Text.PlainText
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeNormal
@@ -408,7 +409,7 @@ Item {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "The filter looks " + HistoryPeriods.scope(root._periodKey) + " (" + HistoryPeriods.dates(root._shownRange.first, root._shownRange.last, Qt.locale()) + ") only: project, activity, description and tags."
+                    text: HistoryPeriods.filterScope(root._periodKey).arg(HistoryPeriods.dates(root._shownRange.first, root._shownRange.last, Qt.locale()))
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                 }
@@ -420,14 +421,14 @@ Item {
 
                     DialogButton {
                         variant: "subtle"
-                        text: "Clear filter"
+                        text: qsTr("Clear filter")
                         onClicked: root._entries.filterText = ""
                     }
 
                     DialogButton {
                         visible: root._periodKey !== "last30"
                         variant: "ghost"
-                        text: "Search last 30 days"
+                        text: qsTr("Search last 30 days")
                         onClicked: root.choosePeriod("last30")
                     }
                 }

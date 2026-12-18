@@ -94,3 +94,14 @@ TEST_CASE("AppPreferences - the history period is this week until chosen", "[pre
     });
     REQUIRE(reread.historyPeriod() == "week");
 }
+
+TEST_CASE("AppPreferences - the language follows the system until one is chosen", "[preferences][unit]")
+{
+    AppPreferences preferences;
+    REQUIRE(preferences.language() == "system");
+    preferences.setLanguage("fr");
+
+    AppPreferences reread;
+    reread.setJson(preferences.json());
+    REQUIRE(reread.language() == "fr");
+}

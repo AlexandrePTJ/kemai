@@ -35,37 +35,38 @@ Popup {
 
     readonly property var _levels: [
         {
-            badge: "DBG",
+            badge: "DBG", // notr
             color: Theme.colorTextDim,
             background: "transparent",
             border: Theme.colorBorderSubtle
         },
         {
-            badge: "INF",
+            badge: "INF", // notr
             color: Theme.colorInfo,
             background: Theme.colorInfoSoft,
             border: Theme.colorInfoLine
         },
         {
-            badge: "WRN",
+            badge: "WRN", // notr
             color: Theme.colorWarning,
             background: Theme.colorWarningSoft,
             border: Theme.colorWarningLine
         },
         {
-            badge: "ERR",
+            badge: "ERR", // notr
             color: Theme.colorAccentRed,
             background: Theme.colorAccentRedSoft,
             border: Theme.colorAccentRedLine
         }
     ]
 
-    function _number(n) {
-        return Number(n).toLocaleString(Qt.locale(), "f", 0)
+    function _entries(n) {
+        return qsTr("%Ln entries", "", n)
     }
 
-    function _entries(n) {
-        return n === 1 ? "1 entry" : root._number(n) + " entries"
+    // The bold part of a text in `color`
+    function _colored(text, color) {
+        return text.replace("<b>", "<font color=\"" + color + "\"><b>").replace("</b>", "</b></font>")
     }
 
     function _clearSelection() {
@@ -232,7 +233,7 @@ Popup {
             }
 
             Text {
-                text: "Log journal"
+                text: qsTr("Log journal")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeNormal
                 font.weight: Font.DemiBold
@@ -240,7 +241,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "since Kemai started · " + root._entries(root.journal.count)
+                text: qsTr("since Kemai started · %1").arg(root._entries(root.journal.count))
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideRight
@@ -286,7 +287,7 @@ Popup {
 
             SegmentedControl {
                 Layout.preferredHeight: 28
-                options: ["All", "Info +", "Warnings +", "Errors"]
+                options: [qsTr("All"), qsTr("Info +"), qsTr("Warnings +"), qsTr("Errors")]
                 swatches: ["transparent", Theme.colorInfo, Theme.colorWarning, Theme.colorAccentRed]
                 currentIndex: root._minLevel
                 onActivated: index => root._minLevel = index
@@ -294,7 +295,7 @@ Popup {
 
             Text {
                 textFormat: Text.StyledText
-                text: "<font color=\"" + Theme.colorAccentRed + "\"><b>" + root._number(root.journal.errorCount) + "</b></font> " + (root.journal.errorCount === 1 ? "error" : "errors") + " · <font color=\"" + Theme.colorWarning + "\"><b>" + root._number(root.journal.warningCount) + "</b></font> " + (root.journal.warningCount === 1 ? "warning" : "warnings")
+                text: root._colored(qsTr("<b>%Ln</b> errors", "", root.journal.errorCount), Theme.colorAccentRed) + " · " + root._colored(qsTr("<b>%Ln</b> warnings", "", root.journal.warningCount), Theme.colorWarning)
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
             }
@@ -304,13 +305,13 @@ Popup {
             }
 
             SmallToggle {
-                label: "Wrap"
+                label: qsTr("Wrap")
                 checked: root._wrap
                 onCheckedChanged: root._wrap = checked
             }
 
             SmallToggle {
-                label: "Follow"
+                label: qsTr("Follow")
                 checked: root._follow
                 onCheckedChanged: {
                     root._follow = checked
@@ -497,7 +498,7 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: root._minLevel === 3 ? "No errors since Kemai started" : root._minLevel === 2 ? "No warnings or errors since Kemai started" : "No entries at this level"
+                    text: root._minLevel === 3 ? qsTr("No errors since Kemai started") : root._minLevel === 2 ? qsTr("No warnings or errors since Kemai started") : qsTr("No entries at this level")
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeMedium
                     font.weight: Font.DemiBold
@@ -507,7 +508,7 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: (root.journal.count === 1 ? "1 entry is" : root._number(root.journal.count) + " entries are") + " hidden by this filter."
+                    text: qsTr("%Ln entries are hidden by this filter.", "", root.journal.count)
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
@@ -518,7 +519,7 @@ Popup {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 6
                     implicitHeight: 28
-                    text: "Show all levels"
+                    text: qsTr("Show all levels")
                     onClicked: root._minLevel = 0
                 }
             }
@@ -555,7 +556,7 @@ Popup {
                     }
 
                     Text {
-                        text: root._number(root._unseen) + (root._unseen === 1 ? " new entry" : " new entries")
+                        text: qsTr("%Ln new entries", "", root._unseen)
                         color: Theme.colorTextOnAccent
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Font.Medium
@@ -590,7 +591,7 @@ Popup {
                 }
 
                 Text {
-                    text: "Log files"
+                    text: qsTr("Log files")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                 }
@@ -616,7 +617,7 @@ Popup {
                     implicitHeight: 28
                     variant: "ghost"
                     iconName: "folder"
-                    text: "Open folder"
+                    text: qsTr("Open folder")
                     onClicked: root.journal.openFolder()
                 }
             }
@@ -653,7 +654,7 @@ Popup {
                 Text {
                     Layout.fillWidth: true
                     textFormat: Text.StyledText
-                    text: "<b>Log files couldn't be written</b> <font color=\"" + Theme.colorTextSecondary + "\">to " + root.journal.displayFolder + " (" + root.journal.filesError + "). This journal still records everything until Kemai quits — copy it before closing.</font>"
+                    text: "<font color=\"" + Theme.colorTextSecondary + "\">" + root._colored(qsTr("<b>Log files couldn't be written</b> to %1 (%2). This journal still records everything until Kemai quits — copy it before closing."), Theme.colorTextPrimary).arg(root.journal.displayFolder).arg(root.journal.filesError) + "</font>"
                     color: Theme.colorTextPrimary
                     font.pixelSize: Theme.fontSizeSmall
                     lineHeight: 1.3
@@ -675,13 +676,13 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: listed.count > 0 ? root._number(listed.count) + " listed" : "Nothing listed"
+                text: listed.count > 0 ? qsTr("%Ln listed", "", listed.count) : qsTr("Nothing listed")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
             }
 
             DialogButton {
-                text: "Close"
+                text: qsTr("Close")
                 onClicked: root.close()
             }
 
@@ -691,7 +692,7 @@ Popup {
                 variant: "primary"
                 enabled: listed.count > 0
                 iconName: root._copiedCount >= 0 ? "check" : "copy"
-                text: root._copiedCount >= 0 ? "Copied " + root._entries(root._copiedCount) : "Copy listed entries"
+                text: root._copiedCount >= 0 ? qsTr("Copied %Ln entries", "", root._copiedCount) : qsTr("Copy listed entries")
                 onClicked: root._copyListed()
                 Keys.onReturnPressed: root._copyListed()
                 Keys.onEnterPressed: root._copyListed()

@@ -215,7 +215,7 @@ FocusScope {
             }
 
             Text {
-                text: root._filtered.length + " of " + root.items.length
+                text: qsTr("%1 of %2").arg(root._filtered.length).arg(root.items.length)
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
                 font.features: Theme.fontFeaturesTabular
@@ -342,7 +342,7 @@ FocusScope {
                 visible: root._filtered.length === 0
                 Layout.fillWidth: true
                 Layout.margins: 8
-                text: "No match"
+                text: qsTr("No match")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
             }
@@ -393,7 +393,7 @@ FocusScope {
                     Text {
                         Layout.fillWidth: true
                         textFormat: Text.StyledText
-                        text: root.createLabel.replace("{query}", "<b>“" + searchInput.text.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;") + "”</b>")
+                        text: root.createLabel.replace("%1", "<b>“" + searchInput.text.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;") + "”</b>")
                         color: Theme.colorTextPrimary
                         font.pixelSize: Theme.fontSizeMedium
                         elide: Text.ElideRight

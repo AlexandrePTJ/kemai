@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 pragma ComponentBehavior: Bound
 
+import "Durations.js" as Durations
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -73,36 +74,32 @@ Item {
     }
 
     function _errorText(error) {
-        const verb = error.action === "start" ? "Couldn't start —" : "Couldn't close —"
+        const verb = error.action === "start" ? qsTr("Couldn't start —") : qsTr("Couldn't close —")
         let detail
         switch (error.kind) {
         case SessionController.NoNetwork:
-            detail = "no connection. Nothing changed."
+            detail = qsTr("no connection. Nothing changed.")
             break
         case SessionController.Forbidden:
-            detail = "permission refused by Kimai."
+            detail = qsTr("permission refused by Kimai.")
             break
         case SessionController.NotFound:
-            detail = "the task no longer exists. Refresh the list."
+            detail = qsTr("the task no longer exists. Refresh the list.")
             break
         case SessionController.ServerError:
-            detail = error.action === "close" ? "server error. The task stays open." : "server error. Nothing changed."
+            detail = error.action === "close" ? qsTr("server error. The task stays open.") : qsTr("server error. Nothing changed.")
             break
         case SessionController.InvalidResponse:
-            detail = "unexpected response from Kimai."
+            detail = qsTr("unexpected response from Kimai.")
             break
         default:
-            detail = error.detail !== "" ? error.detail : "Kimai refused it."
+            detail = error.detail !== "" ? error.detail : qsTr("Kimai refused it.")
         }
         return "<b>" + verb + "</b> <font color=\"" + Theme.colorTextSecondary + "\">" + detail + "</font>"
     }
 
     function _duration(seconds) {
-        const hours = Math.floor(seconds / 3600)
-        const minutes = Math.round((seconds % 3600) / 60)
-        if (hours === 0)
-            return minutes + "m"
-        return minutes === 0 ? hours + "h" : hours + "h " + minutes + "m"
+        return Durations.estimate(seconds)
     }
 
     function _highlight(text, query) {
@@ -170,11 +167,11 @@ Item {
 
                 Text {
                     text: ({
-                            progress: "In progress",
-                            overdue: "Overdue",
-                            upcoming: "Upcoming",
-                            none: "No due date",
-                            matches: "Matches"
+                            progress: qsTr("In progress"),
+                            overdue: qsTr("Overdue"),
+                            upcoming: qsTr("Upcoming"),
+                            none: qsTr("No due date"),
+                            matches: qsTr("Matches")
                         })[groupHeader.section].toUpperCase()
                     color: groupHeader.section === "overdue" ? Theme.colorAccentRed : Theme.colorTextLabel
                     font.pixelSize: Theme.fontSizeTiny
@@ -326,7 +323,7 @@ Item {
                                     }
 
                                     Text {
-                                        text: row.running ? "RUNNING" : "IN PROGRESS"
+                                        text: row.running ? qsTr("RUNNING") : qsTr("IN PROGRESS")
                                         color: row.running ? Theme.colorTextOnAccent : Theme.colorAccentGreen
                                         font.pixelSize: Theme.fontSizeTiny
                                         font.weight: Font.DemiBold
@@ -391,7 +388,7 @@ Item {
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 0
                                 Layout.minimumWidth: implicitWidth
-                                text: row.dueState === "none" ? "No due date" : row.dueState === "today" ? "Due today" : row.dueState === "overdue" ? "Overdue · " + row.overdueDays + " d" : Qt.formatDate(row.dueAt, "ddd d MMM")
+                                text: row.dueState === "none" ? qsTr("No due date") : row.dueState === "today" ? qsTr("Due today") : row.dueState === "overdue" ? qsTr("Overdue · %n d", "days", row.overdueDays) : row.dueAt.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM", "date format"))
                                 color: row.dueState === "overdue" ? Theme.colorAccentRed : row.dueState === "today" ? Theme.colorWarning : row.dueState === "none" ? Theme.colorTextDim : Theme.colorTextSecondary
                                 font.pixelSize: Theme.fontSizeXSmall
                                 font.weight: row.dueState === "overdue" || row.dueState === "today" ? Font.DemiBold : Font.Normal
@@ -405,7 +402,7 @@ Item {
                     Text {
                         Layout.preferredWidth: 92
                         horizontalAlignment: Text.AlignRight
-                        text: row.estimation > 0 ? "est. " + root._duration(row.estimation) : ""
+                        text: row.estimation > 0 ? qsTr("est. %1", "estimated duration").arg(root._duration(row.estimation)) : ""
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         font.features: Theme.fontFeaturesTabular
@@ -424,7 +421,7 @@ Item {
 
                         ToolTip.visible: closeButton.hovered
                         ToolTip.delay: 500
-                        ToolTip.text: "Close task"
+                        ToolTip.text: qsTr("Close task")
 
                         HoverHandler {
                             cursorShape: Qt.PointingHandCursor
@@ -457,7 +454,7 @@ Item {
 
                         ToolTip.visible: startButton.hovered && row.pending === ""
                         ToolTip.delay: 500
-                        ToolTip.text: "Start"
+                        ToolTip.text: qsTr("Start")
 
                         HoverHandler {
                             cursorShape: row.pending === "" ? Qt.PointingHandCursor : Qt.WaitCursor
@@ -555,7 +552,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Close “" + row.title + "”?"
+                            text: qsTr("Close “%1”?").arg(row.title)
                             color: Theme.colorTextPrimary
                             font.pixelSize: Theme.fontSizeMedium
                             font.weight: Font.DemiBold
@@ -565,7 +562,7 @@ Item {
                         Text {
                             Layout.fillWidth: true
                             // Checked on Kimai 2.70: closing a task also stops its running timer
-                            text: row.running ? "It's marked done in Kimai, which also stops its timer." : "It's marked done in Kimai and leaves this list."
+                            text: row.running ? qsTr("It's marked done in Kimai, which also stops its timer.") : qsTr("It's marked done in Kimai and leaves this list.")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                             elide: Text.ElideRight
@@ -574,7 +571,7 @@ Item {
 
                     DialogButton {
                         id: keepButton
-                        text: "Keep open"
+                        text: qsTr("Keep open")
                         enabled: row.pending === ""
                         onClicked: root._confirmClose = 0
                         Component.onCompleted: if (row.confirming)
@@ -585,7 +582,7 @@ Item {
                     DialogButton {
                         Layout.minimumWidth: 96
                         variant: "primary"
-                        text: row.pending === "closing" && row.spinnerShown ? "Closing…" : "Close task"
+                        text: row.pending === "closing" && row.spinnerShown ? qsTr("Closing…") : qsTr("Close task")
                         busy: row.pending === "closing"
                         spinning: row.spinnerShown
                         onClicked: root._close(row.taskId)
@@ -668,7 +665,7 @@ Item {
                         }
 
                         DialogButton {
-                            text: "Retry"
+                            text: qsTr("Retry")
                             onClicked: root._retry(row.taskId, row.projectId, row.activityId, row.title)
                         }
 
@@ -816,7 +813,7 @@ Item {
         Text {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 14
-            text: stateColumn.kind === "failed" ? "Couldn't load tasks" : stateColumn.kind === "nomatch" ? "No task matches “" + root._filter + "”" : "No open tasks"
+            text: stateColumn.kind === "failed" ? qsTr("Couldn't load tasks") : stateColumn.kind === "nomatch" ? qsTr("No task matches “%1”").arg(root._filter) : qsTr("No open tasks")
             color: Theme.colorTextPrimary
             font.pixelSize: Theme.fontSizeNormal
             font.weight: Font.DemiBold
@@ -829,7 +826,7 @@ Item {
             Layout.topMargin: 6
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            text: stateColumn.kind === "failed" ? (root.sessionContext.tasksError === SessionController.NoNetwork ? "No connection to " + root.sessionContext.host + ". Your history and the timer still work." : "Kimai answered with an error. Your history and the timer still work.") : stateColumn.kind === "nomatch" ? "The filter looks in titles, projects, activities and todo text." : "Tasks assigned to you in Kimai appear here. Nothing to do right now."
+            text: stateColumn.kind === "failed" ? (root.sessionContext.tasksError === SessionController.NoNetwork ? qsTr("No connection to %1. Your history and the timer still work.").arg(root.sessionContext.host) : qsTr("Kimai answered with an error. Your history and the timer still work.")) : stateColumn.kind === "nomatch" ? qsTr("The filter looks in titles, projects, activities and todo text.") : qsTr("Tasks assigned to you in Kimai appear here. Nothing to do right now.")
             color: Theme.colorTextSecondary
             font.pixelSize: Theme.fontSizeSmall
         }
@@ -842,12 +839,12 @@ Item {
             DialogButton {
                 visible: stateColumn.kind === "failed"
                 variant: "primary"
-                text: "Retry"
+                text: qsTr("Retry")
                 onClicked: root.sessionContext.loadTasks()
             }
 
             DialogButton {
-                text: stateColumn.kind === "nomatch" ? "Clear filter" : "Back to history"
+                text: stateColumn.kind === "nomatch" ? qsTr("Clear filter") : qsTr("Back to history")
                 onClicked: {
                     if (stateColumn.kind === "nomatch")
                         root._tasks.filterText = ""

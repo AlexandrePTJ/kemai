@@ -223,7 +223,7 @@ Popup {
             }
 
             Text {
-                text: "About Kemai"
+                text: qsTr("About Kemai")
                 color: root._view === "main" ? Theme.colorTextPrimary : Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeNormal
                 font.weight: root._view === "main" ? Font.DemiBold : Font.Normal
@@ -238,7 +238,7 @@ Popup {
 
             Text {
                 visible: root._view === "thirdParty"
-                text: "Third-party components"
+                text: qsTr("Third-party components")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeNormal
                 font.weight: Font.DemiBold
@@ -322,14 +322,14 @@ Popup {
                         spacing: 2
 
                         Text {
-                            text: "Kemai"
+                            text: "Kemai" // notr
                             color: Theme.colorTextPrimary
                             font.pixelSize: 20
                             font.weight: Font.Bold
                         }
 
                         Text {
-                            text: "Desktop client for Kimai"
+                            text: qsTr("Desktop client for Kimai")
                             color: Theme.colorTextSecondary
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -343,7 +343,7 @@ Popup {
                     spacing: 8
 
                     SectionLabel {
-                        text: "Version"
+                        text: qsTr("Version")
                     }
 
                     Box {
@@ -360,7 +360,7 @@ Popup {
                             rowSpacing: 5
 
                             Label {
-                                text: "Kemai"
+                                text: "Kemai" // notr
                             }
 
                             RowLayout {
@@ -387,7 +387,7 @@ Popup {
                                     Text {
                                         id: channelText
                                         anchors.centerIn: parent
-                                        text: build.channel === "dev" ? "development build" : build.channel
+                                        text: build.channel === "dev" ? qsTr("development build") : build.channel
                                         color: build.channel === "dev" ? Theme.colorWarning : Theme.colorAccentGreen
                                         font.pixelSize: Theme.fontSizeTiny
                                         font.weight: Font.DemiBold
@@ -401,7 +401,7 @@ Popup {
                             }
 
                             Label {
-                                text: "Qt"
+                                text: "Qt" // notr
                             }
 
                             Value {
@@ -411,7 +411,7 @@ Popup {
                             }
 
                             Label {
-                                text: "System"
+                                text: qsTr("System")
                             }
 
                             Value {
@@ -430,7 +430,7 @@ Popup {
                     spacing: 8
 
                     SectionLabel {
-                        text: "Help"
+                        text: qsTr("Help")
                     }
 
                     Box {
@@ -446,21 +446,21 @@ Popup {
                                 objectName: "sourceLink"
                                 first: true
                                 iconName: "github"
-                                text: "Source code"
+                                text: qsTr("Source code")
                                 url: build.sourceUrl
                             }
 
                             LinkRow {
                                 objectName: "issuesLink"
                                 iconName: "bug"
-                                text: "Report an issue"
+                                text: qsTr("Report an issue")
                                 url: build.issuesUrl
                             }
 
                             LinkRow {
                                 objectName: "kimaiLink"
                                 iconName: "globe"
-                                text: "Kimai website"
+                                text: qsTr("Kimai website")
                                 url: "https://www.kimai.org"
                             }
                         }
@@ -482,7 +482,7 @@ Popup {
                     Text {
                         Layout.fillWidth: true
                         textFormat: Text.StyledText
-                        text: "<font color=\"" + Theme.colorTextPrimary + "\">MIT License</font> · © 2020–2026 Alexandre Petitjean"
+                        text: "<font color=\"" + Theme.colorTextPrimary + "\">" + qsTr("MIT License") + "</font> · © 2020–2026 Alexandre Petitjean" // notr
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeSmall
                         elide: Text.ElideRight
@@ -507,7 +507,7 @@ Popup {
                             spacing: 3
 
                             Text {
-                                text: "Third-party components"
+                                text: qsTr("Third-party components")
                                 color: Theme.colorAccentGreen
                                 font.pixelSize: Theme.fontSizeSmall
                                 font.weight: Font.Medium
@@ -527,7 +527,7 @@ Popup {
                 Text {
                     visible: root._view === "thirdParty"
                     Layout.fillWidth: true
-                    text: "Kemai is built with these components. Each link opens its project page and license."
+                    text: qsTr("Kemai is built with these components. Each link opens its project page and license.")
                     color: Theme.colorTextSecondary
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
@@ -580,7 +580,7 @@ Popup {
                 visible: root._view === "thirdParty"
                 variant: "ghost"
                 iconName: "chevron-left"
-                text: "Back"
+                text: qsTr("Back")
                 onClicked: root._view = "main"
             }
 
@@ -590,7 +590,7 @@ Popup {
 
             DialogButton {
                 id: closeButton
-                text: "Close"
+                text: qsTr("Close")
                 onClicked: root.close()
                 Keys.onReturnPressed: root.close()
                 Keys.onEnterPressed: root.close()
