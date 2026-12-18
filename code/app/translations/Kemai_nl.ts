@@ -527,15 +527,15 @@
     <name>Durations</name>
     <message>
         <source>%1h %2m</source>
-        <translation>%1 u %2 min</translation>
+        <translation>%1&#xa0;u %2&#xa0;min</translation>
     </message>
     <message>
         <source>%1m</source>
-        <translation>%1 min</translation>
+        <translation>%1&#xa0;min</translation>
     </message>
     <message>
         <source>%1h</source>
-        <translation>%1 u</translation>
+        <translation>%1&#xa0;u</translation>
     </message>
 </context>
 <context>
