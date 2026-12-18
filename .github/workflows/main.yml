@@ -52,6 +52,10 @@ jobs:
           desktop-file-validate packaging/linux/io.github.AlexandrePTJ.Kemai.desktop
           appstreamcli validate --no-net build/release/code/app/io.github.AlexandrePTJ.Kemai.metainfo.xml
 
+      - name: Untranslated QML texts
+        if: runner.os == 'Linux'
+        run: .github/scripts/check-qml-literals.sh
+
       # qmllint exits 0 on warnings and the Qt-generated target takes no extra args:
       # fail on any "Warning:" line. QML output is platform-independent, Linux is enough.
       - name: QML lint
