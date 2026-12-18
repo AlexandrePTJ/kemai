@@ -25,6 +25,7 @@ Popup {
         list.push(inactivitySection)
         if (root.updates.enabled)
             list.push(updatesSection)
+        list.push(languageSection)
         list.push(certificatesSection)
         return list
     }
@@ -588,6 +589,48 @@ Popup {
                         variant: "ghost"
                         text: qsTr("Stop ignoring")
                         onClicked: updateRows.preferences.ignoredVersion = ""
+                    }
+                }
+            }
+        }
+    }
+
+    SettingsSection {
+        id: languageSection
+        key: "language"
+        title: qsTr("Language")
+        description: qsTr("Language of Kemai's interface. Your Kimai data is not translated.")
+        icon: "globe"
+        content: Component {
+            ColumnLayout {
+                id: languageRows
+
+                readonly property AppPreferences preferences: root.kemaiContext.preferences
+
+                spacing: 2
+
+                LanguageOption {
+                    objectName: "language-system"
+                    Layout.fillWidth: true
+                    Layout.topMargin: 10
+                    text: qsTr("System default")
+                    detail: "· " + qsTr("currently %1", "language").arg(root.kemaiContext.translations.systemLanguageName)
+                    checked: languageRows.preferences.language === "system"
+                    onClicked: languageRows.preferences.language = "system"
+                }
+
+                Repeater {
+                    model: root.kemaiContext.translations.languages
+
+                    delegate: LanguageOption {
+                        required property var modelData
+
+                        objectName: "language-" + modelData.key
+                        Layout.fillWidth: true
+                        text: modelData.name
+                        detail: modelData.englishName !== modelData.name ? modelData.englishName : ""
+                        checked: languageRows.preferences.language === modelData.key
+                        onClicked: languageRows.preferences.language = modelData.key
                     }
                 }
             }

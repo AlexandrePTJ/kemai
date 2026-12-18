@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project uses [calendar versions](https://calver.org/) (`YY.MONTH.PATCH`) since the rewrite; versions up to 0.11.1 followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Alpha releases are marked by ` [alpha]` after their date (`## [26.10.1] - 2026-10-26 [alpha]`); the release metadata shown by Linux software centers lists them as development releases.
 
+## [Unreleased]
+
+### Added
+- The interface follows the system language when Kemai has a translation for it; another language can be chosen in the settings and applies at once
+
 ## [26.11.1] - 2026-11-16
 
 First stable release of the complete rewrite of Kemai (Qt 6 / QML), which succeeds 0.11.1. Source-only for now: no Windows package yet (signed packages are on their way), build it as shown below. It can be installed next to Kemai 0.11.x: it keeps its own settings and never modifies 0.11.x's, and offers to import its profiles at first start.

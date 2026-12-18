@@ -27,7 +27,7 @@ Item {
         return new Date(y, m + 1, 0).getDate()
     }
     function _monthLabel(y, m) {
-        return Qt.locale().standaloneMonthName(m) + " " + y
+        return qsTr("%1 %2", "month name, year").arg(Qt.locale().standaloneMonthName(m)).arg(y)
     }
     function _prevMonth() {
         if (_viewMonth === 0) {
@@ -115,17 +115,17 @@ Item {
 
             Repeater {
                 // Sunday first
-                model: 7
+                model: [qsTr("SU", "Sunday"), qsTr("MO", "Monday"), qsTr("TU", "Tuesday"), qsTr("WE", "Wednesday"), qsTr("TH", "Thursday"), qsTr("FR", "Friday"), qsTr("SA", "Saturday")]
                 delegate: Item {
                     id: weekday
 
-                    required property int index
+                    required property string modelData
                     width: Math.floor(parent.width / 7)
                     height: 24
 
                     Text {
                         anchors.centerIn: parent
-                        text: Qt.locale().dayName(weekday.index, Locale.ShortFormat).slice(0, 2).toUpperCase()
+                        text: weekday.modelData
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         font.bold: true

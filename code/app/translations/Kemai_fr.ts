@@ -141,7 +141,55 @@
     </message>
 </context>
 <context>
+    <name>CalendarView</name>
+    <message>
+        <source>%1 %2</source>
+        <comment>month name, year</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SU</source>
+        <comment>Sunday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MO</source>
+        <comment>Monday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TU</source>
+        <comment>Tuesday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>WE</source>
+        <comment>Wednesday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TH</source>
+        <comment>Thursday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FR</source>
+        <comment>Friday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SA</source>
+        <comment>Saturday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CertificatePrompt</name>
+    <message>
+        <source>dddd, MMMM d, yyyy</source>
+        <comment>date format</comment>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>Its certificate &lt;b&gt;expired on %1&lt;/b&gt;. The server&apos;s administrator needs to renew it.</source>
         <translation type="unfinished"></translation>
@@ -1558,6 +1606,23 @@
     </message>
     <message>
         <source>Stop ignoring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language of Kemai&apos;s interface. Your Kimai data is not translated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>currently %1</source>
+        <comment>language</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>

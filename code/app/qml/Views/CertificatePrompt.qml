@@ -30,7 +30,7 @@ Popup {
     }
 
     function _date(value) {
-        return value !== undefined ? Qt.formatDate(value, Locale.LongFormat) : ""
+        return value !== undefined ? value.toLocaleDateString(Qt.locale(), qsTr("dddd, MMMM d, yyyy", "date format")) : ""
     }
 
     // Plain-language reason of a refused certificate, key part in bold

@@ -17,6 +17,7 @@ set(KEMAI_QML_FILES
         qml/Components/FormTextField.qml
         qml/Components/Icon.qml
         qml/Components/KemaiTextField.qml
+        qml/Components/LanguageOption.qml
         qml/Components/MenuEntry.qml
         qml/Components/LucideIcons.js
         qml/Components/Highlight.js
@@ -84,6 +85,8 @@ set(KEMAI_QML_SOURCES
         context/referenceData.h
         context/sessionContext.cpp
         context/sessionContext.h
+        context/translations.cpp
+        context/translations.h
         context/updateNotifier.cpp
         context/updateNotifier.h
         context/profileManager.cpp
@@ -126,11 +129,14 @@ qt_add_qml_module(${PROJECT_NAME}
 )
 
 # Translations, embedded in /i18n. The source texts are English; Kemai_en.ts holds only their plural forms and is always
-# loaded. After changing a text: cmake --build --preset <preset> --target update_translations
+# loaded. A language is offered in the settings once its file is listed here: add it when it is about 80 % translated. Qt's
+# own texts (context menus of text fields) are merged in. After changing a text: cmake --build --preset <preset> --target update_translations
 qt_add_translations(${PROJECT_NAME}
         TS_FILES translations/Kemai_fr.ts
         PLURALS_TS_FILE translations/Kemai_en.ts
         RESOURCE_PREFIX /i18n
+        MERGE_QT_TRANSLATIONS
+        QT_TRANSLATION_CATALOGS qtbase qtdeclarative
         LUPDATE_OPTIONS -no-obsolete -locations none
 )
 
