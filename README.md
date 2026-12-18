@@ -87,7 +87,7 @@ Packagers: `-DKEMAI_ENABLE_UPDATE_CHECK=OFF` (no update check), `-DKEMAI_DEPLOY_
 
 Questions go to [Discussions](https://github.com/AlexandrePTJ/kemai/discussions), bugs to [issues](https://github.com/AlexandrePTJ/kemai/issues) — with your Kemai version (*About Kemai*), system, Kimai version and the relevant lines of the *Log journal*.
 
-Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Translations of 0.11.x are on [Weblate](https://hosted.weblate.org/engage/kemai/).
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
