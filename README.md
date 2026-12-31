@@ -12,8 +12,8 @@ Windows, macOS and Linux. Free software under the [MIT license](LICENSE.txt), de
 ![Kemai's main window: a timer running on a support task, above today's and yesterday's time entries](docs/screenshots/main-view.png)
 
 > [!IMPORTANT]
-> **Kemai is being rewritten** (Qt 6 / QML, `develop` branch), published as **alpha** releases, source only for now.
-> The stable version is **0.11.1** (`master` branch); it no longer receives changes.
+> **Kemai has been rewritten** (Qt 6 / QML): stable releases are now named `YY.MONTH.PATCH`.
+> The previous version, **0.11.1**, no longer receives changes.
 
 ## Features
 
@@ -25,7 +25,7 @@ Windows, macOS and Linux. Free software under the [MIT license](LICENSE.txt), de
 - **Away detection** (optional): stop the timer when you are idle or lock your session, at the time you left.
 - **Several servers**: saved profiles, tokens in the system keychain; self-signed certificates trusted per server.
 
-The interface is in English only for now.
+The interface is available in English, Croatian, Czech, Dutch, French, German, Greek, Hungarian, Italian, Norwegian and Turkish. It follows the system language, or the one chosen in the settings.
 
 <p>
   <img src="docs/screenshots/edit-entry.png" width="49%" alt="Editing a time entry: project and activity, description, start and end, tags">
@@ -36,10 +36,12 @@ The interface is in English only for now.
 
 You need a Kimai **2.14 or later** server and an **API token** (Kimai › your profile › *API access*).
 
-- **Stable (0.11.1)**: download your system's package from the [latest release](https://github.com/AlexandrePTJ/kemai/releases/latest), or on macOS `brew tap alexandreptj/cask && brew install kemai`.
-- **Alpha**: [pre-releases](https://github.com/AlexandrePTJ/kemai/releases) named `YY.MONTH.PATCH` (`26.10.1`). Build them from source (below); each release's notes give the exact commands. Signed Windows packages and a [Flathub](https://flathub.org) package (`io.github.AlexandrePTJ.Kemai`) are on the way; a release's notes say when it has them.
+- **Windows** (10 or later, 64-bit): download the installer (`.msi`) from the [latest release](https://github.com/AlexandrePTJ/kemai/releases/latest). It is not signed for now, so Windows warns about an unknown publisher. Uninstall Kemai 0.11 first if you have it: the installer stops until it is removed, and its profiles are kept.
+- **Linux and macOS**: build it from source (below); each release's notes give the exact commands. A [Flathub](https://flathub.org) package (`io.github.AlexandrePTJ.Kemai`) is on the way.
+- **Alpha**: [pre-releases](https://github.com/AlexandrePTJ/kemai/releases) of the next version, to build from source.
+- **Previous version (0.11.1)**: packages are on [its release page](https://github.com/AlexandrePTJ/kemai/releases/tag/0.11.1).
 
-The rewrite runs next to Kemai 0.11 without touching its settings, and offers to import its profiles at the first start.
+Kemai never touches the settings of Kemai 0.11, and offers to import its profiles at the first start.
 
 ## Using Kemai
 
@@ -60,19 +62,19 @@ Settings are in the account menu (and on the login screen):
 
 ## Code signing policy
 
-Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
+A Windows installer published without a signature is announced as such in its release's notes: Windows then warns about an unknown publisher. Signed Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
 
 - Committers, reviewers and approvers: [Alexandre Petitjean](https://github.com/AlexandrePTJ). Every other contribution is reviewed before it is merged, workflows included, and every signing request is approved by hand.
 - Privacy: see [Your data and privacy](#your-data-and-privacy).
 
 ## Build from source
 
-You need CMake 3.30+, Ninja, a C++20 compiler (GCC or Clang, Visual Studio 2022, Xcode command line tools) and Qt 6.11+ ([online installer](https://www.qt.io/download-qt-installer-oss) or [aqtinstall](https://github.com/miurahr/aqtinstall)). On Linux, also libsecret's development files (`libsecret-1-dev`, `libsecret-devel`, `libsecret`), and optionally `libxcb-screensaver0-dev` for idle time on other X11 desktops. The other dependencies are downloaded by CMake.
+You need CMake 3.30+, Ninja, a C++20 compiler (GCC or Clang, Visual Studio 2022, Xcode command line tools) and Qt 6.10+ ([online installer](https://www.qt.io/download-qt-installer-oss) or [aqtinstall](https://github.com/miurahr/aqtinstall)). On Linux, also libsecret's development files (`libsecret-1-dev`, `libsecret-devel`, `libsecret`), and optionally `libxcb-screensaver0-dev` for idle time on other X11 desktops. The other dependencies are downloaded by CMake.
 
 ```shell
 git clone https://github.com/AlexandrePTJ/kemai.git
 cd kemai
-cmake --preset release -DCMAKE_PREFIX_PATH=<Qt dir>/6.11.3/<gcc_64|msvc2022_64|macos>
+cmake --preset release -DCMAKE_PREFIX_PATH=<Qt path>
 cmake --build --preset release
 cmake --install build/release --prefix <target dir>   # optional: self-contained copy, Qt included
 ```
@@ -87,7 +89,7 @@ Packagers: `-DKEMAI_ENABLE_UPDATE_CHECK=OFF` (no update check), `-DKEMAI_DEPLOY_
 
 Questions go to [Discussions](https://github.com/AlexandrePTJ/kemai/discussions), bugs to [issues](https://github.com/AlexandrePTJ/kemai/issues) — with your Kemai version (*About Kemai*), system, Kimai version and the relevant lines of the *Log journal*.
 
-Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Translations of 0.11.x are on [Weblate](https://hosted.weblate.org/engage/kemai/).
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

@@ -113,8 +113,8 @@ TEST_CASE("SessionController - week totals come from a request covering the week
     REQUIRE(fake->calls.contains("requestTimeSheetsSince"));
     REQUIRE(fake->lastTimeSheetsSince == TimesheetModel::totalsPeriodStart());
     REQUIRE(controller.recentTimeSheets()->rowCount() == 1);
-    REQUIRE(controller.recentTimeSheets()->todayDuration() == "2h 00m");
-    REQUIRE(controller.recentTimeSheets()->weekDuration() == "2h 00m");
+    REQUIRE(controller.recentTimeSheets()->todayMinutes() == 120);
+    REQUIRE(controller.recentTimeSheets()->weekMinutes() == 120);
 }
 
 TEST_CASE("SessionController - 401 on action emits sessionExpired, no notification", "[session][error][unit]")

@@ -28,7 +28,7 @@ Item {
     function _formatTime(h, mi) {
         if (is24h)
             return _pad2(h) + ":" + _pad2(mi)
-        const period = h >= 12 ? "PM" : "AM"
+        const period = h >= 12 ? qsTr("PM") : qsTr("AM")
         let h12 = h % 12
         if (h12 === 0)
             h12 = 12
@@ -45,7 +45,7 @@ Item {
             spacing: Theme.spacingSmall
 
             Text {
-                text: "TIME"
+                text: qsTr("TIME")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
                 font.bold: true

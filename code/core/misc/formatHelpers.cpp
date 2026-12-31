@@ -2,23 +2,20 @@
 // SPDX-License-Identifier: MIT
 #include "formatHelpers.h"
 
-// Qt headers
-#include <QLocale>
-
 namespace
 {
-    // explicitToday: name today ("Today") instead of omitting it
-    QString formatDay(const QDate &date, const QDate &today, bool explicitToday)
+    // explicitToday: name today instead of omitting it
+    QString formatDay(const QDate &date, const QDate &today, const kemai::TimeRangeWords &words, bool explicitToday)
     {
         if (date == today)
         {
-            return explicitToday ? QStringLiteral("Today") : QString{};
+            return explicitToday ? words.today : QString{};
         }
         if (date == today.addDays(-1))
         {
-            return QStringLiteral("Yesterday");
+            return words.yesterday;
         }
-        return QLocale().toString(date, QStringLiteral("ddd, MMM d"));
+        return QLocale().toString(date, words.dateFormat);
     }
 
     QString withDay(const QString &day, const QString &time)
@@ -46,35 +43,35 @@ namespace kemai
             .arg(seconds, 2, 10, QLatin1Char('0'));
     }
 
-    QString FormatHelpers::formatDurationShort(qint64 totalSeconds)
-    {
-        if (totalSeconds < 0)
-        {
-            totalSeconds = 0;
-        }
-
-        const auto hours   = totalSeconds / 3600;
-        const auto minutes = (totalSeconds % 3600) / 60;
-
-        return QStringLiteral("%1h %2m")
-            .arg(hours)
-            .arg(minutes, 2, 10, QLatin1Char('0'));
-    }
-
-    QString FormatHelpers::formatTimeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDate &today)
+    QString FormatHelpers::formatTimeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDate &today, const TimeRangeWords &words)
     {
         const auto timeFormat = QStringLiteral("HH:mm");
         const auto begin      = beginAt.toLocalTime();
-        const auto beginText  = withDay(formatDay(begin.date(), today, false), begin.toString(timeFormat));
+        const auto beginText  = withDay(formatDay(begin.date(), today, words, false), begin.toString(timeFormat));
 
         if (!endAt.isValid())
         {
-            return QStringLiteral("%1 \u2013 now").arg(beginText);
+            return QStringLiteral("%1 \u2013 %2").arg(beginText, words.now);
         }
 
         const auto end     = endAt.toLocalTime();
         const auto endTime = end.toString(timeFormat);
-        const auto endText = end.date() == begin.date() ? endTime : withDay(formatDay(end.date(), today, true), endTime);
+        const auto endText = end.date() == begin.date() ? endTime : withDay(formatDay(end.date(), today, words, true), endTime);
         return QStringLiteral("%1 \u2013 %2").arg(beginText, endText);
+    }
+
+    QString FormatHelpers::upper(const QString &text, const QLocale &locale)
+    {
+        auto source = text;
+        if (locale.language() == QLocale::Turkish)
+        {
+            source.replace(QChar(u'i'), QChar(u'\u0130'));
+        }
+        auto result = locale.toUpper(source);
+        if (locale.language() == QLocale::Greek)
+        {
+            result = result.normalized(QString::NormalizationForm_D).remove(QChar(u'\u0301')).normalized(QString::NormalizationForm_C);
+        }
+        return result;
     }
 } // namespace kemai

@@ -10,6 +10,7 @@
 
 // Qt headers
 #include <QGuiApplication>
+#include <QQmlEngine>
 #include <QScreen>
 #include <QUrl>
 
@@ -34,7 +35,8 @@ namespace kemai
     KemaiContext::KemaiContext(QObject *parent):
     QObject(parent),
     m_settingsStore(std::make_unique<AppSettingsStore>(this)),
-    m_preferences(std::make_unique<AppPreferences>(this))
+    m_preferences(std::make_unique<AppPreferences>(this)),
+    m_translations(std::make_unique<Translations>(this))
     {
         auto settingsPath = PathHelpers::getFilePath(PathHelpers::FilePathType::AppSettings);
         m_settingsStore->setStorePath(settingsPath);
@@ -45,6 +47,22 @@ namespace kemai
         m_pendingSettings    = std::make_unique<AppSettings>(m_settingsStore->readFile());
         m_settingsPersistent = m_settingsStore->canSave();
         m_preferences->setJson(m_pendingSettings->preferences);
+
+        // Before the views evaluate their texts; later changes refresh them
+        m_translations->apply(m_preferences->language());
+        connect(m_preferences.get(),
+                &AppPreferences::languageChanged,
+                this,
+                [this]
+                {
+                    if (m_translations->apply(m_preferences->language()))
+                    {
+                        if (auto *engine = qmlEngine(this); engine != nullptr)
+                        {
+                            engine->retranslate();
+                        }
+                    }
+                });
 
         // The first login to answer ends it: auto-login, or one the user started meanwhile
         m_autoLoginPending      = m_pendingSettings->autoLogin.has_value();
@@ -84,6 +102,11 @@ namespace kemai
     AppPreferences *KemaiContext::preferences() const
     {
         return m_preferences.get();
+    }
+
+    Translations *KemaiContext::translations() const
+    {
+        return m_translations.get();
     }
 
     bool KemaiContext::settingsPersistent() const

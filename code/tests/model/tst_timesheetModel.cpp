@@ -115,8 +115,8 @@ TEST_CASE("TimesheetModel - totals count the week's entries, not only the listed
     model.setTotalsTimeSheets({listed, older});
 
     REQUIRE(model.rowCount() == 1);
-    REQUIRE(model.todayDuration() == "1h 30m");
-    REQUIRE(model.weekDuration() == "1h 30m");
+    REQUIRE(model.todayMinutes() == 90);
+    REQUIRE(model.weekMinutes() == 90);
 }
 
 TEST_CASE("TimesheetModel::totalsPeriodStart - covers the week from the day before Monday", "[model][unit]")

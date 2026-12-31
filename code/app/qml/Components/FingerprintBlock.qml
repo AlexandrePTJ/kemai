@@ -13,7 +13,7 @@ import Kemai
 Rectangle {
     id: root
 
-    property string label: "SHA-256 fingerprint"
+    property string label: qsTr("SHA-256 fingerprint")
     // "AB:CD:…"
     property string sha256: ""
     // Old fingerprint of a changed certificate: muted, struck through
@@ -67,7 +67,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: root.label.toUpperCase()
+                text: FormatHelpers.upper(root.label)
                 color: root.highlighted ? Theme.colorWarning : Theme.colorTextLabel
                 font.pixelSize: Theme.fontSizeXSmall
                 font.weight: Font.DemiBold
@@ -107,7 +107,7 @@ Rectangle {
                     }
 
                     Text {
-                        text: root._copied ? "Copied" : "Copy"
+                        text: root._copied ? qsTr("Copied") : qsTr("Copy")
                         color: root._copied ? Theme.colorAccentGreen : Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                     }

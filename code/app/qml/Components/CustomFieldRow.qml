@@ -64,39 +64,39 @@ ColumnLayout {
 
     function _message() {
         if (root._showMissing)
-            return root.type === "boolean" ? "Must be checked" : "Required"
+            return root.type === "boolean" ? qsTr("Must be checked") : qsTr("Required")
         if (!root._showInvalid)
             return ""
         switch (root.error) {
         case "NotWholeNumber":
-            return "Must be a whole number"
+            return qsTr("Must be a whole number")
         case "NotNumber":
         case "NotMoney":
-            return "Not a number"
+            return qsTr("Not a number")
         case "NotDuration":
-            return "Not a duration — use h:mm"
+            return qsTr("Not a duration — use h:mm")
         case "MinutesOutOfRange":
-            return "Minutes go from 00 to 59"
+            return qsTr("Minutes go from 00 to 59")
         case "NotDate":
-            return "Not a date"
+            return qsTr("Not a date")
         case "NotDateTime":
-            return "Not a date and time"
+            return qsTr("Not a date and time")
         case "NotEmail":
-            return "Not a valid email address"
+            return qsTr("Not a valid email address")
         case "NotUrl":
-            return "Not a valid URL — start with https://"
+            return qsTr("Not a valid URL — start with https://")
         case "NotColor":
-            return "Not a color — use #rrggbb"
+            return qsTr("Not a color — use #rrggbb")
         case "NotInOptions":
-            return "Not one of the options"
+            return qsTr("Not one of the options")
         case "UnknownCountry":
-            return "Unknown country"
+            return qsTr("Unknown country")
         case "UnknownCurrency":
-            return "Unknown currency code"
+            return qsTr("Unknown currency code")
         case "UnknownLanguage":
-            return "Unknown language"
+            return qsTr("Unknown language")
         default:
-            return "Not a valid value"
+            return qsTr("Not a valid value")
         }
     }
 
@@ -129,8 +129,8 @@ ColumnLayout {
         if (isNaN(d.getTime()))
             return root.value
         if (root.type === "date")
-            return d.toLocaleDateString(Qt.locale(), "ddd d MMM yyyy")
-        return d.toLocaleDateString(Qt.locale(), "ddd d MMM") + " · " + d.toLocaleTimeString(Qt.locale(), "HH:mm")
+            return d.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM yyyy", "date format"))
+        return d.toLocaleDateString(Qt.locale(), qsTr("ddd d MMM", "date format")) + " · " + d.toLocaleTimeString(Qt.locale(), "HH:mm")
     }
 
     on_InputFocusedChanged: {
@@ -159,7 +159,7 @@ ColumnLayout {
 
         Text {
             visible: root.appeared && root.appearedFor !== ""
-            text: "for " + root.appearedFor
+            text: qsTr("for %1", "project or activity").arg(root.appearedFor)
             color: Theme.colorAccentGreen
             font.pixelSize: Theme.fontSizeTiny
             font.weight: Font.DemiBold
@@ -197,7 +197,7 @@ ColumnLayout {
         Text {
             id: unsavedText
             anchors.centerIn: parent
-            text: "not saved"
+            text: qsTr("not saved")
             color: Theme.colorWarning
             font.pixelSize: Theme.fontSizeTiny
             font.weight: Font.DemiBold
@@ -273,7 +273,7 @@ ColumnLayout {
 
             Text {
                 visible: root.type === "duration" || (root.type === "money" && root.form.currency !== "")
-                text: root.type === "duration" ? "h:mm" : root.form.currency
+                text: root.type === "duration" ? qsTr("h:mm") : root.form.currency
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
             }
@@ -435,7 +435,7 @@ ColumnLayout {
 
             Text {
                 Layout.fillWidth: true
-                text: root._chipText() !== "" ? root._chipText() : root.type === "date" ? "Pick a date" : "Pick date and time"
+                text: root._chipText() !== "" ? root._chipText() : root.type === "date" ? qsTr("Pick a date") : qsTr("Pick date and time")
                 color: root._chipText() !== "" ? Theme.colorTextPrimary : Theme.colorTextDim
                 font.pixelSize: Theme.fontSizeMedium
                 font.features: Theme.fontFeaturesTabular
@@ -459,7 +459,7 @@ ColumnLayout {
         Layout.preferredHeight: 34
         items: root._isList ? root._listItems() : []
         currentKey: root.value
-        placeholder: "Choose…"
+        placeholder: qsTr("Choose…")
         hasError: root._showInvalid
         onSelected: item => root.form.setValue(root.index, item.key)
     }
@@ -582,7 +582,7 @@ ColumnLayout {
                     Text {
                         visible: hexInput.text === ""
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "#hex"
+                        text: qsTr("#hex")
                         color: Theme.colorTextDim
                         font.pixelSize: Theme.fontSizeMedium
                     }
@@ -616,7 +616,7 @@ ColumnLayout {
 
             Text {
                 Layout.fillWidth: true
-                text: root.newEntry ? "To fill in Kimai, once the timer has started" : "To fill in Kimai"
+                text: root.newEntry ? qsTr("To fill in Kimai, once the timer has started") : qsTr("To fill in Kimai")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeMedium
                 wrapMode: Text.Wrap
@@ -637,7 +637,7 @@ ColumnLayout {
                     spacing: 5
 
                     Text {
-                        text: "Open in Kimai"
+                        text: qsTr("Open in Kimai")
                         color: Theme.colorAccentGreen
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Font.Medium

@@ -49,13 +49,11 @@ Rectangle {
                     duration: 1000
                     easing.type: Easing.InOutQuad
                 }
-
             }
-
         }
 
         Text {
-            text: !root.isActive ? "Timer paused" : root.taskTitle !== "" ? "Timer running on task" : "Timer running on:"
+            text: !root.isActive ? qsTr("Timer paused") : root.taskTitle !== "" ? qsTr("Timer running on task") : qsTr("Timer running on:")
             color: Theme.colorTextSecondary
             font.pixelSize: Theme.fontSizeXSmall
         }
@@ -73,7 +71,7 @@ Rectangle {
 
         Text {
             visible: root.isActive && root.taskTitle !== "" && !isNaN(root.since.getTime())
-            text: "since " + Qt.formatTime(root.since, "HH:mm")
+            text: qsTr("since %1", "time").arg(Qt.formatTime(root.since, "HH:mm"))
             color: Theme.colorTextSecondary
             font.pixelSize: Theme.fontSizeXSmall
             font.features: Theme.fontFeaturesTabular
@@ -88,7 +86,5 @@ Rectangle {
 
             spacing: 8
         }
-
     }
-
 }

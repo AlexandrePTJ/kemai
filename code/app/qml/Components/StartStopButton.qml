@@ -34,7 +34,7 @@ Button {
 
             Text {
                 id: buttonText
-                text: root.isStarted ? "Stop" : "Start"
+                text: root.isStarted ? qsTr("Stop") : qsTr("Start")
                 color: root.isStarted ? Theme.colorTextPrimary : Theme.colorTextDarkPrimary
                 font.pixelSize: Theme.fontSizeMedium
             }

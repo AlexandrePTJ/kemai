@@ -191,7 +191,7 @@ FocusScope {
             }
 
             Text {
-                text: suggestionList.count + " of " + root.sourceModel.count
+                text: qsTr("%1 of %2").arg(suggestionList.count).arg(root.sourceModel.count)
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
             }
@@ -326,7 +326,7 @@ FocusScope {
                             Text {
                                 id: globalText
                                 anchors.centerIn: parent
-                                text: "global"
+                                text: qsTr("global")
                                 color: Theme.colorTextSecondary
                                 font.pixelSize: Theme.fontSizeTiny
                             }

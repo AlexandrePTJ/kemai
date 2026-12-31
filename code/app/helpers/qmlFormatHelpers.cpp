@@ -16,4 +16,14 @@ namespace kemai
     {
         return FormatHelpers::formatDuration(totalSeconds);
     }
+
+    QString QmlFormatHelpers::timeRange(const QDateTime &beginAt, const QDateTime &endAt, const QDateTime &today, const QString &todayWord, const QString &yesterdayWord, const QString &nowWord, const QString &dateFormat)
+    {
+        return FormatHelpers::formatTimeRange(beginAt, endAt, today.toLocalTime().date(), {.today = todayWord, .yesterday = yesterdayWord, .now = nowWord, .dateFormat = dateFormat});
+    }
+
+    QString QmlFormatHelpers::upper(const QString &text)
+    {
+        return FormatHelpers::upper(text);
+    }
 } // namespace kemai

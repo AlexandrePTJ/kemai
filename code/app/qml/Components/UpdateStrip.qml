@@ -46,11 +46,11 @@ Rectangle {
     readonly property string _reason: {
         switch (root.notifier.failure) {
         case UpdateNotifier.NoNetwork:
-            return "no connection to github.com"
+            return qsTr("no connection to github.com")
         case UpdateNotifier.ServerError:
-            return "GitHub didn't answer (server error)"
+            return qsTr("GitHub didn't answer (server error)")
         }
-        return "unexpected response"
+        return qsTr("unexpected response")
     }
 
     function _ignore() {
@@ -227,15 +227,15 @@ Rectangle {
                     text: {
                         switch (root._state) {
                         case "available":
-                            return "<b>Kemai " + root._latest + " is available</b>"
+                            return "<b>" + qsTr("Kemai %1 is available").arg(root._latest) + "</b>"
                         case "checking":
-                            return "Checking for updates…"
+                            return qsTr("Checking for updates…")
                         case "upToDate":
-                            return "<b>Kemai is up to date</b> · " + root._current + " is the latest " + (root.notifier.channel === "stable" ? "release." : "alpha.")
+                            return "<b>" + qsTr("Kemai is up to date") + "</b> · " + (root.notifier.channel === "stable" ? qsTr("%1 is the latest release.") : qsTr("%1 is the latest alpha.")).arg(root._current)
                         case "failed":
-                            return "<b>Couldn't check for updates</b> — " + root._reason
+                            return "<b>" + qsTr("Couldn't check for updates") + "</b> — " + root._reason
                         case "ignored":
-                            return "<b>" + root._ignored + " won't be announced again.</b> You can undo this in Settings › Updates."
+                            return "<b>" + qsTr("%1 won't be announced again.", "version").arg(root._ignored) + "</b> " + qsTr("You can undo this in Settings › Updates.")
                         }
                         return ""
                     }
@@ -249,7 +249,7 @@ Rectangle {
             Text {
                 visible: root._state === "available" || root._state === "failed"
                 Layout.fillWidth: true
-                text: root._state === "available" ? "You have " + root._current + ". Release notes and build instructions are on GitHub." : root.notifier.preferences && root.notifier.preferences.checkUpdatesAtStart && !root.notifier.devBuild ? "Kemai will try again at next start." : "Try again later."
+                text: root._state === "available" ? qsTr("You have %1. Release notes and build instructions are on GitHub.").arg(root._current) : root.notifier.preferences && root.notifier.preferences.checkUpdatesAtStart && !root.notifier.devBuild ? qsTr("Kemai will try again at next start.") : qsTr("Try again later.")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 font.features: Theme.fontFeaturesTabular
@@ -259,13 +259,13 @@ Rectangle {
 
         TextButton {
             visible: root._state === "available"
-            text: "Ignore this version"
+            text: qsTr("Ignore this version")
             onClicked: root._ignore()
         }
 
         TextButton {
             visible: root._state === "ignored"
-            text: "Undo"
+            text: qsTr("Undo")
             onClicked: root._undoIgnore()
         }
 
@@ -274,7 +274,7 @@ Rectangle {
             implicitHeight: 28
             variant: "primary"
             iconName: "external-link"
-            text: "See the release"
+            text: qsTr("See the release")
             onClicked: Qt.openUrlExternally(root.notifier.releaseUrl)
         }
 
@@ -282,13 +282,13 @@ Rectangle {
             visible: root._state === "failed"
             implicitHeight: 28
             iconName: "refresh-cw"
-            text: "Retry"
+            text: qsTr("Retry")
             onClicked: root.notifier.checkNow(UpdateNotifier.Menu)
         }
 
         IconButton {
             iconName: "x"
-            tip: root._state === "available" ? "Dismiss for now — Kemai will tell you again at next start" : "Close"
+            tip: root._state === "available" ? qsTr("Dismiss for now — Kemai will tell you again at next start") : qsTr("Close")
             onClicked: {
                 root._ignored = ""
                 autoHide.stop()

@@ -109,7 +109,7 @@ GridLayout {
             property int highlighted: 0
 
             y: periodButton.height + 2
-            width: 250
+            width: Math.max(250, Math.ceil(periodMenu.implicitContentWidth) + periodMenu.leftPadding + periodMenu.rightPadding)
             padding: 4
             focus: true
             onAboutToShow: periodMenu.highlighted = Math.max(0, HistoryPeriods.keys.indexOf(root.periodKey))

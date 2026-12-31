@@ -67,12 +67,11 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: "Required by Kimai"
+            text: FormatHelpers.upper(qsTr("Required by Kimai"))
             color: Theme.colorTextLabel
             font.pixelSize: Theme.fontSizeXSmall
             font.weight: Font.DemiBold
             font.letterSpacing: 1.3
-            font.capitalization: Font.AllUppercase
         }
 
         Item {
@@ -81,7 +80,7 @@ ColumnLayout {
 
         Text {
             visible: root.form.missingCount > 0
-            text: root.form.missingCount + " to fill"
+            text: qsTr("%n to fill", "fields", root.form.missingCount)
             color: Theme.colorWarning
             font.pixelSize: Theme.fontSizeXSmall
             font.weight: Font.DemiBold
@@ -98,7 +97,7 @@ ColumnLayout {
             }
 
             Text {
-                text: "All filled"
+                text: qsTr("All filled")
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeXSmall
             }
@@ -109,7 +108,7 @@ ColumnLayout {
         visible: root.newEntry
         Layout.fillWidth: true
         Layout.topMargin: -8
-        text: "Kimai needs these values before the timer can start."
+        text: qsTr("Kimai needs these values before the timer can start.")
         color: Theme.colorTextSecondary
         font.pixelSize: Theme.fontSizeSmall
         wrapMode: Text.Wrap

@@ -2,14 +2,15 @@
 # SPDX-FileCopyrightText: 2026 Alexandre Petitjean
 # SPDX-License-Identifier: MIT
 #
-# Usage: release-notes.sh [--flathub] [--windows-zip <file name> | --windows-msi <file name>] <version> <channel> [<changelog>]
+# Usage: release-notes.sh [--flathub] [--windows-zip | --windows-msi | --windows-msi-unsigned <file name>] <version> <channel> [<changelog>]
 # Prints the release notes: the "## [<version>]" section of the changelog (default CHANGELOG.md), then, with
 # --flathub, how to install it from Flathub (flathub-beta for an alpha), with --windows-zip (alpha) or --windows-msi
-# (stable), how to run or install the signed Windows package attached under that name, then how to build that release
-# from source. Exits non-zero when the changelog has no entry for <version>.
+# (stable), how to run or install the signed Windows package attached under that name (--windows-msi-unsigned: the
+# installer is not signed, and the notes say so), then how to build that release from source. Exits non-zero when the
+# changelog has no entry for <version>.
 set -euo pipefail
 
-usage="usage: release-notes.sh [--flathub] [--windows-zip <file name> | --windows-msi <file name>] <version> <channel> [<changelog>]"
+usage="usage: release-notes.sh [--flathub] [--windows-zip | --windows-msi | --windows-msi-unsigned <file name>] <version> <channel> [<changelog>]"
 flathub=false
 if [[ "${1:-}" == "--flathub" ]]; then
     flathub=true
@@ -17,6 +18,7 @@ if [[ "${1:-}" == "--flathub" ]]; then
 fi
 windows_zip=""
 windows_msi=""
+windows_signed=true
 case "${1:-}" in
     --windows-zip)
         windows_zip="${2:?$usage}"
@@ -24,6 +26,11 @@ case "${1:-}" in
         ;;
     --windows-msi)
         windows_msi="${2:?$usage}"
+        shift 2
+        ;;
+    --windows-msi-unsigned)
+        windows_msi="${2:?$usage}"
+        windows_signed=false
         shift 2
         ;;
 esac
@@ -89,9 +96,18 @@ if [[ -n "$windows_msi" ]]; then
 Download \`$windows_msi\` below and run it: Kemai is installed for all users, with Start menu and desktop shortcuts, and can be removed from the installed apps. Windows 10 or later, 64-bit.
 
 If Kemai 0.11 is installed, uninstall it from the installed apps first: the installer stops until it is removed. The profiles saved in Kemai 0.11 are not lost: Kemai offers to import them at first start.
+NOTES
+    if [[ "$windows_signed" == true ]]; then
+        cat <<NOTES
 
 The installer and \`Kemai.exe\` are signed: Windows shows **SignPath Foundation** as their publisher. See the [code signing policy](https://github.com/AlexandrePTJ/kemai#code-signing-policy).
 NOTES
+    else
+        cat <<NOTES
+
+**The installer is not signed**: Windows warns that its publisher is unknown, and SmartScreen may block it until you choose *More info*, then *Run anyway*. Download it only from this page. See the [code signing policy](https://github.com/AlexandrePTJ/kemai#code-signing-policy).
+NOTES
+    fi
 fi
 
 cat <<NOTES

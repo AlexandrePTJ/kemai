@@ -99,7 +99,7 @@ Popup {
             Layout.leftMargin: 18
             Layout.rightMargin: 18
             Layout.topMargin: 16
-            text: "Import your Kemai 0.11 profiles?"
+            text: qsTr("Import your Kemai 0.11 profiles?")
             color: Theme.colorTextPrimary
             font.pixelSize: Theme.fontSizeNormal
             font.weight: Font.DemiBold
@@ -114,7 +114,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: root._failed ? (root._importedCount > 0 ? "Some profiles could not be saved. The others are imported." : "These profiles could not be saved.") : "Kemai 0.11 is installed on this computer. Its connections can be imported here, with their API tokens, which Kemai keeps in the system keychain. Kemai 0.11's own settings are left as they are."
+                text: root._failed ? (root._importedCount > 0 ? qsTr("Some profiles could not be saved. The others are imported.") : qsTr("These profiles could not be saved.")) : qsTr("Kemai 0.11 is installed on this computer. Its connections can be imported here, with their API tokens, which Kemai keeps in the system keychain. Kemai 0.11's own settings are left as they are.")
                 color: Theme.colorTextPrimary
                 font.pixelSize: Theme.fontSizeMedium
                 lineHeight: 1.45
@@ -218,7 +218,7 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 visible: root._noToken.length > 0
-                text: "Not imported: no API token. Create one in Kimai (your user menu › API access), then add the profile here: " + root._noToken.map(c => c.name).join(", ") + "."
+                text: qsTr("Not imported: no API token. Create one in Kimai (your user menu › API access), then add the profile here: %1.").arg(root._noToken.map(c => c.name).join(", "))
                 textFormat: Text.PlainText
                 color: Theme.colorTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
@@ -240,7 +240,7 @@ Popup {
             spacing: 8
 
             DialogButton {
-                text: "Don't ask again"
+                text: qsTr("Don't ask again")
                 enabled: !root._busy
                 onClicked: {
                     root.close()
@@ -253,7 +253,7 @@ Popup {
             }
 
             DialogButton {
-                text: "Later"
+                text: qsTr("Later")
                 enabled: !root._busy
                 onClicked: root.close()
             }
@@ -262,7 +262,7 @@ Popup {
                 id: importButton
                 variant: "primary"
                 iconName: root._failed ? "refresh-cw" : "download"
-                text: root._failed ? "Retry" : "Import"
+                text: root._failed ? qsTr("Retry") : qsTr("Import")
                 busy: root._busy
                 spinning: root._spinnerShown
                 onClicked: root._import()

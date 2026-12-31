@@ -53,7 +53,7 @@ Rectangle {
         StartStopButton {
             id: startButton
             implicitHeight: 46
-            implicitWidth: 80
+            implicitWidth: Math.max(80, implicitContentWidth + 24)
 
             isStarted: root.isRunning
             enabled: root.isRunning || root.hasValidActivity

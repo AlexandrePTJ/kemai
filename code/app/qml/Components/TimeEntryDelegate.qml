@@ -15,7 +15,6 @@ Rectangle {
     required property string activityName
     required property string description
     required property string duration
-    required property string timeRange
     required property int activityId
     required property int projectId
     required property int timesheetId
@@ -23,6 +22,8 @@ Rectangle {
     required property date endAt
     required property var tags
     required property var customValues
+    // Start of the current day, for "Yesterday"
+    property date today: new Date()
     // Starts after now
     required property bool planned
     // The history filter text: its matches are highlighted
@@ -30,18 +31,18 @@ Rectangle {
     property bool isRunning: status === "active"
 
     signal startRequested(int activityId, int projectId)
-    signal editRequested()
+    signal editRequested
 
     width: ListView.view ? ListView.view.width : 0
     implicitHeight: mainLayout.implicitHeight + 22
     color: {
         if (isRunning)
-            return Theme.colorAccentGreenTint;
+            return Theme.colorAccentGreenTint
 
         if (rowHover.hovered)
-            return Theme.colorRowHover;
+            return Theme.colorRowHover
 
-        return "transparent";
+        return "transparent"
     }
 
     // Bottom border
@@ -123,14 +124,12 @@ Rectangle {
                         id: plannedText
 
                         anchors.centerIn: parent
-                        text: "Planned"
+                        text: qsTr("Planned")
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeTiny
                         font.weight: Font.DemiBold
                     }
-
                 }
-
             }
 
             Text {
@@ -141,7 +140,6 @@ Rectangle {
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
-
         }
 
         // Duration + time range
@@ -172,19 +170,16 @@ Rectangle {
                         duration: 500
                         easing.type: Easing.InOutQuad
                     }
-
                 }
-
             }
 
             Text {
-                text: root.timeRange
+                text: FormatHelpers.timeRange(root.beginAt, root.endAt, root.today, qsTr("Today"), qsTr("Yesterday"), qsTr("now"), qsTr("ddd, MMM d", "date format"))
                 color: Theme.colorTextSecondary
                 font.features: Theme.fontFeaturesTabular
                 font.pixelSize: Theme.fontSizeXSmall
                 Layout.alignment: Qt.AlignRight
             }
-
         }
 
         // Action buttons
@@ -195,27 +190,25 @@ Rectangle {
 
             // Edit button (always visible)
             SecondaryButton {
-                text: "Edit"
+                text: qsTr("Edit")
                 iconName: "pencil"
                 implicitHeight: 40
-                implicitWidth: 50
+                implicitWidth: Math.max(50, implicitContentWidth + 12)
                 // Same visual height as the neighbouring StartStopButton (Material insets)
                 topInset: 6
                 bottomInset: 6
                 onClicked: root.editRequested()
             }
 
-            // Play button (non-running entries only)
+            // Play button (non-running entries only; its place is kept, so that the columns stay aligned)
             StartStopButton {
-                visible: !root.isRunning
+                opacity: root.isRunning ? 0 : 1
+                enabled: !root.isRunning
                 implicitHeight: 40
-                implicitWidth: 50
+                implicitWidth: Math.max(50, implicitContentWidth + 12)
                 textSize: Theme.fontSizeXSmall
                 onClicked: root.startRequested(root.activityId, root.projectId)
             }
-
         }
-
     }
-
 }

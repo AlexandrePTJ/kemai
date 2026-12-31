@@ -45,6 +45,8 @@ set(KEMAI_LIB_SOURCES
         misc/pathHelpers.cpp
         misc/historyPeriods.h
         misc/historyPeriods.cpp
+        misc/uiLanguage.h
+        misc/uiLanguage.cpp
         misc/windowPlacement.h
         misc/windowPlacement.cpp
         model/activityListModel.cpp

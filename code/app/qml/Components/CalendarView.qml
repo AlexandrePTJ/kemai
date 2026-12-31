@@ -27,8 +27,7 @@ Item {
         return new Date(y, m + 1, 0).getDate()
     }
     function _monthLabel(y, m) {
-        const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        return names[m] + " " + y
+        return qsTr("%1 %2", "month name, year").arg(Qt.locale().standaloneMonthName(m)).arg(y)
     }
     function _prevMonth() {
         if (_viewMonth === 0) {
@@ -115,15 +114,18 @@ Item {
             Layout.topMargin: Theme.spacingSmall
 
             Repeater {
-                model: ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
+                // Sunday first
+                model: [qsTr("SU", "Sunday"), qsTr("MO", "Monday"), qsTr("TU", "Tuesday"), qsTr("WE", "Wednesday"), qsTr("TH", "Thursday"), qsTr("FR", "Friday"), qsTr("SA", "Saturday")]
                 delegate: Item {
+                    id: weekday
+
                     required property string modelData
                     width: Math.floor(parent.width / 7)
                     height: 24
 
                     Text {
                         anchors.centerIn: parent
-                        text: parent.modelData
+                        text: weekday.modelData
                         color: Theme.colorTextSecondary
                         font.pixelSize: Theme.fontSizeXSmall
                         font.bold: true
