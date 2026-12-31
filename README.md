@@ -12,8 +12,8 @@ Windows, macOS and Linux. Free software under the [MIT license](LICENSE.txt), de
 ![Kemai's main window: a timer running on a support task, above today's and yesterday's time entries](docs/screenshots/main-view.png)
 
 > [!IMPORTANT]
-> **Kemai is being rewritten** (Qt 6 / QML, `develop` branch), published as **alpha** releases, source only for now.
-> The stable version is **0.11.1** (`master` branch); it no longer receives changes.
+> **Kemai has been rewritten** (Qt 6 / QML): stable releases are now named `YY.MONTH.PATCH`.
+> The previous version, **0.11.1**, no longer receives changes.
 
 ## Features
 
@@ -25,7 +25,7 @@ Windows, macOS and Linux. Free software under the [MIT license](LICENSE.txt), de
 - **Away detection** (optional): stop the timer when you are idle or lock your session, at the time you left.
 - **Several servers**: saved profiles, tokens in the system keychain; self-signed certificates trusted per server.
 
-The interface is in English only for now.
+The interface is available in English, Croatian, Czech, Dutch, French, German, Greek, Hungarian, Italian, Norwegian and Turkish. It follows the system language, or the one chosen in the settings.
 
 <p>
   <img src="docs/screenshots/edit-entry.png" width="49%" alt="Editing a time entry: project and activity, description, start and end, tags">
@@ -36,10 +36,12 @@ The interface is in English only for now.
 
 You need a Kimai **2.14 or later** server and an **API token** (Kimai › your profile › *API access*).
 
-- **Stable (0.11.1)**: download your system's package from the [latest release](https://github.com/AlexandrePTJ/kemai/releases/latest), or on macOS `brew tap alexandreptj/cask && brew install kemai`.
-- **Alpha**: [pre-releases](https://github.com/AlexandrePTJ/kemai/releases) named `YY.MONTH.PATCH` (`26.10.1`). Build them from source (below); each release's notes give the exact commands. Signed Windows packages and a [Flathub](https://flathub.org) package (`io.github.AlexandrePTJ.Kemai`) are on the way; a release's notes say when it has them.
+- **Windows** (10 or later, 64-bit): download the installer (`.msi`) from the [latest release](https://github.com/AlexandrePTJ/kemai/releases/latest). It is not signed for now, so Windows warns about an unknown publisher. Uninstall Kemai 0.11 first if you have it: the installer stops until it is removed, and its profiles are kept.
+- **Linux and macOS**: build it from source (below); each release's notes give the exact commands. A [Flathub](https://flathub.org) package (`io.github.AlexandrePTJ.Kemai`) is on the way.
+- **Alpha**: [pre-releases](https://github.com/AlexandrePTJ/kemai/releases) of the next version, to build from source.
+- **Previous version (0.11.1)**: packages are on [its release page](https://github.com/AlexandrePTJ/kemai/releases/tag/0.11.1).
 
-The rewrite runs next to Kemai 0.11 without touching its settings, and offers to import its profiles at the first start.
+Kemai never touches the settings of Kemai 0.11, and offers to import its profiles at the first start.
 
 ## Using Kemai
 
@@ -60,7 +62,7 @@ Settings are in the account menu (and on the login screen):
 
 ## Code signing policy
 
-Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
+A Windows installer published without a signature is announced as such in its release's notes: Windows then warns about an unknown publisher. Signed Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
 
 - Committers, reviewers and approvers: [Alexandre Petitjean](https://github.com/AlexandrePTJ). Every other contribution is reviewed before it is merged, workflows included, and every signing request is approved by hand.
 - Privacy: see [Your data and privacy](#your-data-and-privacy).
