@@ -60,7 +60,7 @@ Settings are in the account menu (and on the login screen):
 
 ## Code signing policy
 
-Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
+A Windows installer published without a signature is announced as such in its release's notes: Windows then warns about an unknown publisher. Signed Windows packages are signed for free: code signing by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Only Kemai's own files (`Kemai.exe`, the installer) are signed, built from this repository by its release workflow; the Qt libraries and the Visual C++ runtime next to them are third-party components.
 
 - Committers, reviewers and approvers: [Alexandre Petitjean](https://github.com/AlexandrePTJ). Every other contribution is reviewed before it is merged, workflows included, and every signing request is approved by hand.
 - Privacy: see [Your data and privacy](#your-data-and-privacy).
